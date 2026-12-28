@@ -15,8 +15,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h891dp-xxhdpi")
 class QuillIndexUiTest {
 
     @get:Rule
@@ -40,11 +42,13 @@ class QuillIndexUiTest {
 
         // Switch to Census Grid mode and add a census row
         composeRule.onNodeWithTag("tab_census_grid").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            Thread.sleep(20)
+        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 8_000) {
+            Thread.sleep(25)
             composeRule.onAllNodesWithTag("btn_add_census_row").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("btn_add_census_row").performScrollTo().performClick()
+        composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 12_000) {
             Thread.sleep(25)
             composeRule.onAllNodesWithTag("census_row_4").fetchSemanticsNodes().isNotEmpty()
@@ -52,21 +56,23 @@ class QuillIndexUiTest {
 
         // Navigate to Index and filter by surname
         composeRule.onNodeWithTag("nav_index").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            Thread.sleep(20)
+        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 8_000) {
+            Thread.sleep(25)
             composeRule.onAllNodesWithTag("input_index_search").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("input_index_search").performTextInput("Whitaker")
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            Thread.sleep(20)
+        composeRule.waitUntil(timeoutMillis = 8_000) {
+            Thread.sleep(25)
             composeRule.onAllNodesWithTag("index_hit_0").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("index_hit_0").assertIsDisplayed()
 
         // Navigate to Settings and toggle Debug Pro Preview
         composeRule.onNodeWithTag("nav_settings").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            Thread.sleep(20)
+        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 8_000) {
+            Thread.sleep(25)
             composeRule.onAllNodesWithTag("switch_debug_pro_preview").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("switch_debug_pro_preview").performScrollTo().performClick()

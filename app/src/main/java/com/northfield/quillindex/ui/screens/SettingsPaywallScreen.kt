@@ -20,8 +20,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.CloudDone
-import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
@@ -291,7 +291,7 @@ private fun AppearanceSection(
                     .heightIn(min = 48.dp)
                     .testTag("btn_privacy_policy"),
             ) {
-                Icon(Icons.Rounded.OpenInNew, contentDescription = null)
+                Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null)
                 Text(stringResource(R.string.settings_privacy_policy), modifier = Modifier.padding(start = 6.dp))
             }
         }
