@@ -69,7 +69,10 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
+            val relSigning = signingConfigs.getByName("release")
+            if (relSigning.storeFile?.exists() == true) {
+                signingConfig = relSigning
+            }
             ndk {
                 debugSymbolLevel = "FULL"
             }
