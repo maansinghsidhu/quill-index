@@ -35,12 +35,19 @@ object CensusGridSlicer {
         dividerIndex: Int,
         targetFraction: Float,
     ): List<Float> {
-        if (dividerIndex <= 0 || dividerIndex >= stops.lastIndex) return stops
-        val minAllowed = stops[dividerIndex - 1] + 0.06f
-        val maxAllowed = stops[dividerIndex + 1] - 0.06f
-        if (minAllowed >= maxAllowed) return stops
-        return stops.toMutableList().apply {
-            this[dividerIndex] = targetFraction.coerceIn(minAllowed, maxAllowed)
+        val validIndex = dividerIndex in 1 until stops.lastIndex
+        return if (!validIndex) {
+            stops
+        } else {
+            val minAllowed = stops[dividerIndex - 1] + 0.06f
+            val maxAllowed = stops[dividerIndex + 1] - 0.06f
+            if (minAllowed >= maxAllowed) {
+                stops
+            } else {
+                stops.toMutableList().apply {
+                    this[dividerIndex] = targetFraction.coerceIn(minAllowed, maxAllowed)
+                }
+            }
         }
     }
 

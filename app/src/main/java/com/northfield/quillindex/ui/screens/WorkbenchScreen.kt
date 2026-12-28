@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.northfield.quillindex.R
+import com.northfield.quillindex.data.local.ManuscriptDocument
 import com.northfield.quillindex.domain.CensusRowRecord
 import com.northfield.quillindex.domain.InkFilterPreset
 import com.northfield.quillindex.domain.LineAnchor
@@ -58,7 +59,6 @@ import com.northfield.quillindex.ui.QuillUiState
 import com.northfield.quillindex.ui.components.InkBleedFilterCanvas
 import kotlin.math.roundToInt
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WorkbenchScreen(
     state: QuillUiState,
@@ -81,12 +81,10 @@ fun WorkbenchScreen(
     modifier: Modifier = Modifier,
 ) {
     val doc = state.activeDocument
-    val scrollState = rememberScrollState()
-
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(scrollState)
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp)
             .navigationBarsPadding()
             .imePadding(),
@@ -104,183 +102,20 @@ fun WorkbenchScreen(
                 onSplitPositionChange = onSplitChange,
                 onSelectLine = onSelectLine,
             )
-
-            // Primary Plate Action Strip
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(
-                    onClick = onTranscribeAi,
-                    enabled = !state.isTranscribingAi,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_ai_transcribe"),
-                ) {
-                    if (state.isTranscribingAi) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(16.dp),
-                            strokeWidth = 2.dp,
-                            color = MaterialTheme.colorScheme.onPrimary,
-                        )
-                    } else {
-                        Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
-                    }
-                    Text(
-                        text = stringResource(
-                            if (state.isTranscribingAi) {
-                                R.string.action_ai_transcribing
-                            } else {
-                                R.string.action_ai_transcribe
-                            },
-                        ),
-                        modifier = Modifier.padding(start = 6.dp),
-                    )
-                }
-
-                OutlinedButton(
-                    onClick = onImportPhotoPicker,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_import_scan"),
-                ) {
-                    Icon(Icons.Rounded.PhotoLibrary, contentDescription = null)
-                    Text(
-                        text = stringResource(R.string.action_import_scan),
-                        modifier = Modifier.padding(start = 6.dp),
-                    )
-                }
-
-                OutlinedButton(
-                    onClick = onCaptureCamera,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_capture_scan"),
-                ) {
-                    Icon(Icons.Rounded.CameraAlt, contentDescription = null)
-                    Text(
-                        text = stringResource(R.string.action_capture_scan),
-                        modifier = Modifier.padding(start = 6.dp),
-                    )
-                }
-
-                OutlinedButton(
-                    onClick = onToggleCrop,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_toggle_crop"),
-                ) {
-                    Icon(Icons.Rounded.Crop, contentDescription = null)
-                    Text(
-                        text = stringResource(R.string.action_toggle_crop),
-                        modifier = Modifier.padding(start = 6.dp),
-                    )
-                }
-
-                OutlinedButton(
-                    onClick = onToggleGridOverlay,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_toggle_grid"),
-                ) {
-                    Icon(Icons.Rounded.GridOn, contentDescription = null)
-                    Text(
-                        text = stringResource(R.string.action_toggle_grid),
-                        modifier = Modifier.padding(start = 6.dp),
-                    )
-                }
-
-                OutlinedButton(
-                    onClick = onOpenExport,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_export_sheet"),
-                ) {
-                    Icon(Icons.Rounded.Share, contentDescription = null)
-                    Text(
-                        text = stringResource(R.string.action_export_dossier),
-                        modifier = Modifier.padding(start = 6.dp),
-                    )
-                }
-            }
-
-            // Ink Filter Presets & Sliders
-            Surface(
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        InkFilterPreset.entries.forEach { preset ->
-                            val (labelRes, tag) = when (preset) {
-                                InkFilterPreset.IRON_GALL ->
-                                    R.string.preset_iron_gall to "chip_preset_iron_gall"
-                                InkFilterPreset.FADED_PENCIL ->
-                                    R.string.preset_faded_pencil to "chip_preset_faded_pencil"
-                                InkFilterPreset.BLEED_THROUGH ->
-                                    R.string.preset_bleed_through to "chip_preset_bleed_through"
-                                InkFilterPreset.CENSUS_LEDGER ->
-                                    R.string.preset_census_ledger to "chip_preset_census_ledger"
-                            }
-                            FilterChip(
-                                selected = doc.filterParams.preset == preset,
-                                onClick = { onApplyPreset(preset) },
-                                label = { Text(stringResource(labelRes)) },
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag(tag),
-                            )
-                        }
-                    }
-
-                    FilterSliderRow(
-                        label = stringResource(R.string.label_contrast_slider),
-                        value = doc.filterParams.contrastBoost,
-                        sliderTag = "slider_ink_contrast",
-                        onValueChange = { next ->
-                            onSliderChange(
-                                next,
-                                doc.filterParams.stainRemoval,
-                                doc.filterParams.bleedSuppression,
-                            )
-                        },
-                    )
-                    FilterSliderRow(
-                        label = stringResource(R.string.label_stain_slider),
-                        value = doc.filterParams.stainRemoval,
-                        sliderTag = "slider_stain_removal",
-                        onValueChange = { next ->
-                            onSliderChange(
-                                doc.filterParams.contrastBoost,
-                                next,
-                                doc.filterParams.bleedSuppression,
-                            )
-                        },
-                    )
-                    FilterSliderRow(
-                        label = stringResource(R.string.label_bleed_slider),
-                        value = doc.filterParams.bleedSuppression,
-                        sliderTag = "slider_bleed_suppression",
-                        onValueChange = { next ->
-                            onSliderChange(
-                                doc.filterParams.contrastBoost,
-                                doc.filterParams.stainRemoval,
-                                next,
-                            )
-                        },
-                    )
-                }
-            }
-
+            PlateActionBar(
+                isTranscribingAi = state.isTranscribingAi,
+                onTranscribeAi = onTranscribeAi,
+                onImportPhotoPicker = onImportPhotoPicker,
+                onCaptureCamera = onCaptureCamera,
+                onToggleCrop = onToggleCrop,
+                onToggleGridOverlay = onToggleGridOverlay,
+                onOpenExport = onOpenExport,
+            )
+            FilterControlsCard(
+                doc = doc,
+                onApplyPreset = onApplyPreset,
+                onSliderChange = onSliderChange,
+            )
             if (!state.aiStatusSummary.isNullOrBlank()) {
                 Surface(
                     shape = RoundedCornerShape(10.dp),
@@ -295,55 +130,211 @@ fun WorkbenchScreen(
                     )
                 }
             }
-
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-            // Synchronized Lower Editor Mode Switcher
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                SegmentedButton(
-                    selected = state.editorMode == EditorPaneMode.CURSIVE_LINES,
-                    onClick = { onEditorModeChange(EditorPaneMode.CURSIVE_LINES) },
-                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("tab_cursive_lines"),
-                ) {
-                    Text(stringResource(R.string.tab_cursive_lines))
-                }
-                SegmentedButton(
-                    selected = state.editorMode == EditorPaneMode.CENSUS_GRID,
-                    onClick = { onEditorModeChange(EditorPaneMode.CENSUS_GRID) },
-                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("tab_census_grid"),
-                ) {
-                    Text(stringResource(R.string.tab_census_grid))
-                }
-            }
-
+            EditorModeSwitcher(
+                editorMode = state.editorMode,
+                onEditorModeChange = onEditorModeChange,
+            )
             when (state.editorMode) {
-                EditorPaneMode.CURSIVE_LINES -> {
-                    CursiveLinesPane(
-                        lines = state.lines,
-                        activeLineIndex = state.activeLineIndex,
-                        onSelectLine = onSelectLine,
-                        onUpdateLineText = onUpdateLineText,
-                    )
-                }
-                EditorPaneMode.CENSUS_GRID -> {
-                    CensusGridPane(
-                        rows = state.censusRows,
-                        onSliceLines = onSliceLinesToCensus,
-                        onAddRow = onAddCensusRow,
-                        onNudgeLeft = { onNudgeColumnDivider(1, -0.02f) },
-                        onNudgeRight = { onNudgeColumnDivider(1, 0.02f) },
-                        onUpdateRow = onUpdateCensusRow,
-                    )
-                }
+                EditorPaneMode.CURSIVE_LINES -> CursiveLinesPane(
+                    lines = state.lines,
+                    activeLineIndex = state.activeLineIndex,
+                    onSelectLine = onSelectLine,
+                    onUpdateLineText = onUpdateLineText,
+                )
+                EditorPaneMode.CENSUS_GRID -> CensusGridPane(
+                    rows = state.censusRows,
+                    onSliceLines = onSliceLinesToCensus,
+                    onAddRow = onAddCensusRow,
+                    onNudgeLeft = { onNudgeColumnDivider(1, -0.02f) },
+                    onNudgeRight = { onNudgeColumnDivider(1, 0.02f) },
+                    onUpdateRow = onUpdateCensusRow,
+                )
             }
         }
         Spacer(modifier = Modifier.height(24.dp))
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PlateActionBar(
+    isTranscribingAi: Boolean,
+    onTranscribeAi: () -> Unit,
+    onImportPhotoPicker: () -> Unit,
+    onCaptureCamera: () -> Unit,
+    onToggleCrop: () -> Unit,
+    onToggleGridOverlay: () -> Unit,
+    onOpenExport: () -> Unit,
+) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onTranscribeAi,
+            enabled = !isTranscribingAi,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_ai_transcribe"),
+        ) {
+            if (isTranscribingAi) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(16.dp),
+                    strokeWidth = 2.dp,
+                    color = MaterialTheme.colorScheme.onPrimary,
+                )
+            } else {
+                Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
+            }
+            Text(
+                text = stringResource(
+                    if (isTranscribingAi) R.string.action_ai_transcribing else R.string.action_ai_transcribe,
+                ),
+                modifier = Modifier.padding(start = 6.dp),
+            )
+        }
+        OutlinedButton(
+            onClick = onImportPhotoPicker,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_import_scan"),
+        ) {
+            Icon(Icons.Rounded.PhotoLibrary, contentDescription = null)
+            Text(stringResource(R.string.action_import_scan), modifier = Modifier.padding(start = 6.dp))
+        }
+        OutlinedButton(
+            onClick = onCaptureCamera,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_capture_scan"),
+        ) {
+            Icon(Icons.Rounded.CameraAlt, contentDescription = null)
+            Text(stringResource(R.string.action_capture_scan), modifier = Modifier.padding(start = 6.dp))
+        }
+        OutlinedButton(
+            onClick = onToggleCrop,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_toggle_crop"),
+        ) {
+            Icon(Icons.Rounded.Crop, contentDescription = null)
+            Text(stringResource(R.string.action_toggle_crop), modifier = Modifier.padding(start = 6.dp))
+        }
+        OutlinedButton(
+            onClick = onToggleGridOverlay,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_toggle_grid"),
+        ) {
+            Icon(Icons.Rounded.GridOn, contentDescription = null)
+            Text(stringResource(R.string.action_toggle_grid), modifier = Modifier.padding(start = 6.dp))
+        }
+        OutlinedButton(
+            onClick = onOpenExport,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_export_sheet"),
+        ) {
+            Icon(Icons.Rounded.Share, contentDescription = null)
+            Text(stringResource(R.string.action_export_dossier), modifier = Modifier.padding(start = 6.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FilterControlsCard(
+    doc: ManuscriptDocument,
+    onApplyPreset: (InkFilterPreset) -> Unit,
+    onSliderChange: (contrast: Float, stain: Float, bleed: Float) -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                InkFilterPreset.entries.forEach { preset ->
+                    val (labelRes, tag) = when (preset) {
+                        InkFilterPreset.IRON_GALL -> R.string.preset_iron_gall to "chip_preset_iron_gall"
+                        InkFilterPreset.FADED_PENCIL -> R.string.preset_faded_pencil to "chip_preset_faded_pencil"
+                        InkFilterPreset.BLEED_THROUGH -> R.string.preset_bleed_through to "chip_preset_bleed_through"
+                        InkFilterPreset.CENSUS_LEDGER -> R.string.preset_census_ledger to "chip_preset_census_ledger"
+                    }
+                    FilterChip(
+                        selected = doc.filterParams.preset == preset,
+                        onClick = { onApplyPreset(preset) },
+                        label = { Text(stringResource(labelRes)) },
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag(tag),
+                    )
+                }
+            }
+            FilterSliderRow(
+                label = stringResource(R.string.label_contrast_slider),
+                value = doc.filterParams.contrastBoost,
+                sliderTag = "slider_ink_contrast",
+                onValueChange = { next ->
+                    onSliderChange(next, doc.filterParams.stainRemoval, doc.filterParams.bleedSuppression)
+                },
+            )
+            FilterSliderRow(
+                label = stringResource(R.string.label_stain_slider),
+                value = doc.filterParams.stainRemoval,
+                sliderTag = "slider_stain_removal",
+                onValueChange = { next ->
+                    onSliderChange(doc.filterParams.contrastBoost, next, doc.filterParams.bleedSuppression)
+                },
+            )
+            FilterSliderRow(
+                label = stringResource(R.string.label_bleed_slider),
+                value = doc.filterParams.bleedSuppression,
+                sliderTag = "slider_bleed_suppression",
+                onValueChange = { next ->
+                    onSliderChange(doc.filterParams.contrastBoost, doc.filterParams.stainRemoval, next)
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun EditorModeSwitcher(
+    editorMode: EditorPaneMode,
+    onEditorModeChange: (EditorPaneMode) -> Unit,
+) {
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        SegmentedButton(
+            selected = editorMode == EditorPaneMode.CURSIVE_LINES,
+            onClick = { onEditorModeChange(EditorPaneMode.CURSIVE_LINES) },
+            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("tab_cursive_lines"),
+        ) {
+            Text(stringResource(R.string.tab_cursive_lines))
+        }
+        SegmentedButton(
+            selected = editorMode == EditorPaneMode.CENSUS_GRID,
+            onClick = { onEditorModeChange(EditorPaneMode.CENSUS_GRID) },
+            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("tab_census_grid"),
+        ) {
+            Text(stringResource(R.string.tab_census_grid))
+        }
     }
 }
 
@@ -505,10 +496,7 @@ private fun CensusGridPane(
                     .testTag("btn_slice_columns"),
             ) {
                 Icon(Icons.Rounded.ViewColumn, contentDescription = null)
-                Text(
-                    text = stringResource(R.string.action_slice_columns),
-                    modifier = Modifier.padding(start = 6.dp),
-                )
+                Text(stringResource(R.string.action_slice_columns), modifier = Modifier.padding(start = 6.dp))
             }
             OutlinedButton(
                 onClick = onAddRow,
@@ -517,10 +505,7 @@ private fun CensusGridPane(
                     .testTag("btn_add_census_row"),
             ) {
                 Icon(Icons.Rounded.Add, contentDescription = null)
-                Text(
-                    text = stringResource(R.string.action_add_census_row),
-                    modifier = Modifier.padding(start = 6.dp),
-                )
+                Text(stringResource(R.string.action_add_census_row), modifier = Modifier.padding(start = 6.dp))
             }
             OutlinedButton(
                 onClick = onNudgeLeft,
@@ -563,9 +548,7 @@ private fun CensusGridPane(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("census_row_${row.rowOrder}"),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                ),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             ) {
                 Column(

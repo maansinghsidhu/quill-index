@@ -537,41 +537,41 @@ class QuillIndexViewModel @JvmOverloads constructor(
 
     fun exportProPdfDossier(onShareReady: (ExportedDossierArtifact) -> Unit = {}) {
         val state = uiState.value
-        val doc = state.activeDocument ?: return
-        if (!state.billing.isPro) {
+        val doc = state.activeDocument
+        val plate = state.enhancedPlate ?: state.originalPlate
+        if (doc != null && !state.billing.isPro) {
             transientState.update { it.copy(showPaywallSheet = true, showExportSheet = false) }
-            return
-        }
-        val plate = state.enhancedPlate ?: state.originalPlate ?: return
-        viewModelScope.launch {
-            val artifact = exportManager.exportSideBySidePdfDossier(doc, plate, state.lines, state.censusRows)
-            transientState.update {
-                it.copy(
-                    lastExportArtifact = artifact,
-                    snackbarMessage = "Generated Pro PDF Dossier (${artifact.fileName}).",
-                )
+        } else if (doc != null && plate != null) {
+            viewModelScope.launch {
+                val artifact = exportManager.exportSideBySidePdfDossier(doc, plate, state.lines, state.censusRows)
+                transientState.update {
+                    it.copy(
+                        lastExportArtifact = artifact,
+                        snackbarMessage = "Generated Pro PDF Dossier (${artifact.fileName}).",
+                    )
+                }
+                onShareReady(artifact)
             }
-            onShareReady(artifact)
         }
     }
 
     fun exportProZipBundle(onShareReady: (ExportedDossierArtifact) -> Unit = {}) {
         val state = uiState.value
-        val doc = state.activeDocument ?: return
-        if (!state.billing.isPro) {
+        val doc = state.activeDocument
+        val plate = state.enhancedPlate ?: state.originalPlate
+        if (doc != null && !state.billing.isPro) {
             transientState.update { it.copy(showPaywallSheet = true, showExportSheet = false) }
-            return
-        }
-        val plate = state.enhancedPlate ?: state.originalPlate ?: return
-        viewModelScope.launch {
-            val artifact = exportManager.exportResearchZipBundle(doc, plate, state.lines, state.censusRows)
-            transientState.update {
-                it.copy(
-                    lastExportArtifact = artifact,
-                    snackbarMessage = "Generated Pro ZIP Research Bundle (${artifact.fileName}).",
-                )
+        } else if (doc != null && plate != null) {
+            viewModelScope.launch {
+                val artifact = exportManager.exportResearchZipBundle(doc, plate, state.lines, state.censusRows)
+                transientState.update {
+                    it.copy(
+                        lastExportArtifact = artifact,
+                        snackbarMessage = "Generated Pro ZIP Research Bundle (${artifact.fileName}).",
+                    )
+                }
+                onShareReady(artifact)
             }
-            onShareReady(artifact)
         }
     }
 

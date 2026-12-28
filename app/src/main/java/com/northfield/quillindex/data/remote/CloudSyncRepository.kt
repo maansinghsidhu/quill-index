@@ -1,5 +1,6 @@
 package com.northfield.quillindex.data.remote
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import androidx.credentials.CredentialManager
@@ -12,7 +13,6 @@ import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import com.northfield.quillindex.BuildConfig
-import com.northfield.quillindex.R
 import com.northfield.quillindex.data.local.ArchivalDocumentEntity
 import com.northfield.quillindex.data.local.CensusRowEntity
 import com.northfield.quillindex.data.local.SurnameIndexEntity
@@ -67,9 +67,7 @@ class CloudSyncRepository(private val context: Context) {
             }
             return@withContext
         }
-        val webClientId = runCatching { appContext.getString(R.string.default_web_client_id) }
-            .getOrNull()
-            .orEmpty()
+        val webClientId = resolveWebClientId()
         if (webClientId.isBlank() || webClientId.startsWith("REPLACE_")) {
             _state.update {
                 it.copy(statusMessage = "Google OAuth client ID not provisioned in this build.")
@@ -223,6 +221,20 @@ class CloudSyncRepository(private val context: Context) {
             _state.update {
                 it.copy(isBusy = false, statusMessage = err.localizedMessage ?: "Cloud sync unavailable.")
             }
+        }
+    }
+
+    @SuppressLint("DiscouragedApi")
+    private fun resolveWebClientId(): String {
+        val resId = appContext.resources.getIdentifier(
+            "default_web_client_id",
+            "string",
+            appContext.packageName,
+        )
+        return if (resId != 0) {
+            runCatching { appContext.getString(resId) }.getOrNull().orEmpty()
+        } else {
+            ""
         }
     }
 

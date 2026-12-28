@@ -3,6 +3,7 @@ package com.northfield.quillindex.data.export
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
@@ -59,65 +60,7 @@ class DossierExportManager(private val context: Context) {
         try {
             val pageInfo = PdfDocument.PageInfo.Builder(842, 595, 1).create()
             val page = pdf.startPage(pageInfo)
-            val canvas = page.canvas
-
-            val bgPaint = Paint().apply { color = Color.rgb(247, 243, 233) }
-            canvas.drawRect(0f, 0f, 842f, 595f, bgPaint)
-
-            val titlePaint = Paint().apply {
-                color = Color.rgb(136, 19, 55)
-                textSize = 18f
-                typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
-            }
-            val metaPaint = Paint().apply {
-                color = Color.rgb(83, 74, 66)
-                textSize = 10f
-                typeface = Typeface.SANS_SERIF
-            }
-            val bodyPaint = Paint().apply {
-                color = Color.rgb(30, 25, 22)
-                textSize = 10.5f
-                typeface = Typeface.SERIF
-            }
-            val rulePaint = Paint().apply {
-                color = Color.rgb(210, 200, 182)
-                strokeWidth = 1f
-            }
-
-            canvas.drawText(doc.title, 28f, 34f, titlePaint)
-            canvas.drawText("${doc.eraLabel} · QuillIndex Archival Dossier", 28f, 50f, metaPaint)
-            canvas.drawLine(28f, 60f, 814f, 60f, rulePaint)
-
-            // Left pane: enhanced archival plate
-            val destRect = Rect(28, 76, 392, 560)
-            canvas.drawBitmap(plateBitmap, null, destRect, null)
-            canvas.drawLine(412f, 70f, 412f, 565f, rulePaint)
-
-            // Right pane: line-anchored transcript + census rows
-            var y = 88f
-            canvas.drawText("Line-Anchored Transcript", 428f, y, titlePaint.apply { textSize = 13f })
-            y += 18f
-            for (line in lines.take(16)) {
-                val label = "L%02d (%d%%): %s".format(line.lineNumber, line.confidence, line.text)
-                val clipped = if (label.length > 68) "${label.take(65)}..." else label
-                canvas.drawText(clipped, 428f, y, bodyPaint)
-                y += 16f
-                if (y > 410f) break
-            }
-
-            if (censusRows.isNotEmpty() && y < 520f) {
-                y += 10f
-                canvas.drawLine(428f, y, 814f, y, rulePaint)
-                y += 16f
-                canvas.drawText("Census Ledger Rows", 428f, y, titlePaint)
-                y += 16f
-                for (row in censusRows.take(6)) {
-                    val summary = "${row.lineCode} | ${row.fullName} | ${row.age} | ${row.birthplace}"
-                    canvas.drawText(summary.take(68), 428f, y, metaPaint)
-                    y += 14f
-                }
-            }
-
+            drawDossierPage(page.canvas, doc, plateBitmap, lines, censusRows)
             pdf.finishPage(page)
             FileOutputStream(outFile).use { stream ->
                 pdf.writeTo(stream)
@@ -128,6 +71,87 @@ class DossierExportManager(private val context: Context) {
 
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
         ExportedDossierArtifact(uri, fileName, "application/pdf", outFile.length())
+    }
+
+    private fun drawDossierPage(
+        canvas: Canvas,
+        doc: ManuscriptDocument,
+        plateBitmap: Bitmap,
+        lines: List<LineAnchor>,
+        censusRows: List<CensusRowRecord>,
+    ) {
+        val bgPaint = Paint().apply { color = Color.rgb(247, 243, 233) }
+        canvas.drawRect(0f, 0f, 842f, 595f, bgPaint)
+
+        val titlePaint = Paint().apply {
+            color = Color.rgb(136, 19, 55)
+            textSize = 18f
+            typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+        }
+        val metaPaint = Paint().apply {
+            color = Color.rgb(83, 74, 66)
+            textSize = 10f
+            typeface = Typeface.SANS_SERIF
+        }
+        val bodyPaint = Paint().apply {
+            color = Color.rgb(30, 25, 22)
+            textSize = 10.5f
+            typeface = Typeface.SERIF
+        }
+        val rulePaint = Paint().apply {
+            color = Color.rgb(210, 200, 182)
+            strokeWidth = 1f
+        }
+
+        canvas.drawText(doc.title, 28f, 34f, titlePaint)
+        canvas.drawText("${doc.eraLabel} · QuillIndex Archival Dossier", 28f, 50f, metaPaint)
+        canvas.drawLine(28f, 60f, 814f, 60f, rulePaint)
+        canvas.drawBitmap(plateBitmap, null, Rect(28, 76, 392, 560), null)
+        canvas.drawLine(412f, 70f, 412f, 565f, rulePaint)
+
+        titlePaint.textSize = 13f
+        val endY = drawPdfLines(canvas, lines, titlePaint, bodyPaint)
+        drawPdfCensusRows(canvas, censusRows, endY, titlePaint, metaPaint, rulePaint)
+    }
+
+    private fun drawPdfLines(
+        canvas: Canvas,
+        lines: List<LineAnchor>,
+        titlePaint: Paint,
+        bodyPaint: Paint,
+    ): Float {
+        var y = 88f
+        canvas.drawText("Line-Anchored Transcript", 428f, y, titlePaint)
+        y += 18f
+        for (line in lines.take(16)) {
+            if (y > 410f) break
+            val label = "L%02d (%d%%): %s".format(line.lineNumber, line.confidence, line.text)
+            val clipped = if (label.length > 68) "${label.take(65)}..." else label
+            canvas.drawText(clipped, 428f, y, bodyPaint)
+            y += 16f
+        }
+        return y
+    }
+
+    private fun drawPdfCensusRows(
+        canvas: Canvas,
+        censusRows: List<CensusRowRecord>,
+        startY: Float,
+        titlePaint: Paint,
+        metaPaint: Paint,
+        rulePaint: Paint,
+    ) {
+        if (censusRows.isEmpty() || startY >= 520f) return
+        var y = startY + 10f
+        canvas.drawLine(428f, y, 814f, y, rulePaint)
+        y += 16f
+        canvas.drawText("Census Ledger Rows", 428f, y, titlePaint)
+        y += 16f
+        for (row in censusRows.take(6)) {
+            val summary = "${row.lineCode} | ${row.fullName} | ${row.age} | ${row.birthplace}"
+            canvas.drawText(summary.take(68), 428f, y, metaPaint)
+            y += 14f
+        }
     }
 
     suspend fun exportResearchZipBundle(

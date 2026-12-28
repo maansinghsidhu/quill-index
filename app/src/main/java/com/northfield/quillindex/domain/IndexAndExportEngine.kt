@@ -157,7 +157,7 @@ object IndexAndExportEngine {
         censusRows: List<CensusRowRecord>,
     ): String = buildString {
         appendLine("# $title")
-        appendLine("_Era: $eraLabel_")
+        appendLine("_Era: ${eraLabel}_")
         appendLine()
         appendLine("## Line-Anchored Transcript")
         for (line in lines) {

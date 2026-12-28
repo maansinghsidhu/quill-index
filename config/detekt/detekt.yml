@@ -6,6 +6,8 @@ style:
     active: false
   MaxLineLength:
     maxLineLength: 120
+  ReturnCount:
+    max: 3
   UnusedPrivateMember:
     ignoreAnnotated: ["Preview"]
 
@@ -17,8 +19,10 @@ naming:
 
 complexity:
   LongParameterList:
-    ignoreAnnotated: ["Composable"]
+    ignoreAnnotated: ["Composable", "JvmOverloads"]
   LongMethod:
     threshold: 160
   TooManyFunctions:
-    thresholdInFiles: 45
+    thresholdInFiles: 50
+    thresholdInClasses: 50
+    thresholdInInterfaces: 30

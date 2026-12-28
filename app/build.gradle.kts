@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.io.File
 import java.util.Properties
 
@@ -15,11 +16,10 @@ if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
 }
 
-val keystoreProperties = Properties().apply {
-    val file = rootProject.file("keystore.properties")
-    if (file.exists()) {
-        file.inputStream().use { load(it) }
-    }
+val keystoreProperties = Properties()
+val keystoreFile = rootProject.file("keystore.properties")
+if (keystoreFile.exists()) {
+    keystoreFile.inputStream().use { keystoreProperties.load(it) }
 }
 
 fun resolveKeystoreFile(path: String): File {
@@ -85,10 +85,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     buildFeatures {
         compose = true
         buildConfig = true
@@ -115,11 +111,18 @@ android {
     lint {
         abortOnError = true
         warningsAsErrors = false
-        disable += setOf(
-            "ObsoleteLintCustomCheck",
-            "GradleDependency",
-            "AndroidGradlePluginVersion",
-        )
+        disable +=
+            setOf(
+                "ObsoleteLintCustomCheck",
+                "GradleDependency",
+                "AndroidGradlePluginVersion",
+            )
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
@@ -138,7 +141,11 @@ detekt {
 spotless {
     kotlin {
         target("src/**/*.kt")
-        ktlint()
+        ktlint().editorConfigOverride(
+            mapOf(
+                "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
+            ),
+        )
         trimTrailingWhitespace()
         endWithNewline()
     }
