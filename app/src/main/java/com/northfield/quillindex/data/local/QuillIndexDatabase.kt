@@ -232,6 +232,12 @@ data class ManuscriptDocument(
     val isSample: Boolean,
 )
 
+data class SyncArchiveSnapshot(
+    val documents: List<ArchivalDocumentEntity>,
+    val censusRows: List<CensusRowEntity>,
+    val indexHits: List<SurnameIndexEntity>,
+)
+
 class ArchiveRepository(private val dao: QuillIndexDao) {
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -387,14 +393,10 @@ class ArchiveRepository(private val dao: QuillIndexDao) {
         saveFullDocument(doc.copy(updatedAtEpochMs = System.currentTimeMillis()), lines, censusRows)
     }
 
-    suspend fun getSnapshotForSync(): Triple<
-        List<ArchivalDocumentEntity>,
-        List<CensusRowEntity>,
-        List<SurnameIndexEntity>,
-    > = Triple(
-        dao.getAllDocumentsOnce(),
-        dao.getAllCensusRowsOnce(),
-        dao.getAllIndexHitsOnce(),
+    suspend fun getSnapshotForSync(): SyncArchiveSnapshot = SyncArchiveSnapshot(
+        documents = dao.getAllDocumentsOnce(),
+        censusRows = dao.getAllCensusRowsOnce(),
+        indexHits = dao.getAllIndexHitsOnce(),
     )
 
     private fun ArchivalDocumentEntity.toDomain(): ManuscriptDocument {

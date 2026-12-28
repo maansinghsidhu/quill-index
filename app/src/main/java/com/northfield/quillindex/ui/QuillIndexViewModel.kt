@@ -627,8 +627,12 @@ class QuillIndexViewModel @JvmOverloads constructor(
             return
         }
         viewModelScope.launch {
-            val (docs, rows, hits) = repository.getSnapshotForSync()
-            val result = cloudSyncRepository.syncArchiveToFirestore(docs, rows, hits)
+            val snapshot = repository.getSnapshotForSync()
+            val result = cloudSyncRepository.syncArchiveToFirestore(
+                snapshot.documents,
+                snapshot.censusRows,
+                snapshot.indexHits,
+            )
             result.onSuccess { count ->
                 preferences.setCloudSyncEnabled(true)
                 preferences.setLastSyncEpochMs(System.currentTimeMillis())
