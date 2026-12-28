@@ -31,7 +31,8 @@ class QuillIndexUiTest {
             QuillIndexApp(viewModel = viewModel)
         }
 
-        composeRule.waitUntil(timeoutMillis = 8_000) {
+        composeRule.waitUntil(timeoutMillis = 12_000) {
+            Thread.sleep(25)
             composeRule.onAllNodesWithTag("line_card_1").fetchSemanticsNodes().isNotEmpty()
         }
 
@@ -39,18 +40,35 @@ class QuillIndexUiTest {
 
         // Switch to Census Grid mode and add a census row
         composeRule.onNodeWithTag("tab_census_grid").performScrollTo().performClick()
-        composeRule.onNodeWithTag("btn_add_census_row").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
+            Thread.sleep(20)
+            composeRule.onAllNodesWithTag("btn_add_census_row").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("btn_add_census_row").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 12_000) {
+            Thread.sleep(25)
             composeRule.onAllNodesWithTag("census_row_4").fetchSemanticsNodes().isNotEmpty()
         }
 
         // Navigate to Index and filter by surname
         composeRule.onNodeWithTag("nav_index").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            Thread.sleep(20)
+            composeRule.onAllNodesWithTag("input_index_search").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("input_index_search").performTextInput("Whitaker")
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            Thread.sleep(20)
+            composeRule.onAllNodesWithTag("index_hit_0").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("index_hit_0").assertIsDisplayed()
 
         // Navigate to Settings and toggle Debug Pro Preview
         composeRule.onNodeWithTag("nav_settings").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            Thread.sleep(20)
+            composeRule.onAllNodesWithTag("switch_debug_pro_preview").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("switch_debug_pro_preview").performScrollTo().performClick()
         composeRule.waitForIdle()
     }

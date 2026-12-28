@@ -41,8 +41,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -129,15 +132,23 @@ class QuillIndexViewModel @JvmOverloads constructor(
     ) { docs, chosenId ->
         val active = docs.firstOrNull { it.id == chosenId } ?: docs.firstOrNull()
         docs to active
-    }.flatMapLatest { (docs, active) ->
-        if (active == null) {
-            flowOf(ActiveDocumentBundle(docs, null, emptyList(), emptyList(), emptyList()))
-        } else {
-            repository.observeActiveBundle(active.id).combine(flowOf(active)) { bundle, doc ->
-                ActiveDocumentBundle(docs, doc, bundle.first, bundle.second, bundle.third)
+    }.let { docsPairFlow ->
+        val activeIdFlow = docsPairFlow.map { it.second?.id }.distinctUntilChanged()
+        val bundleFlow = activeIdFlow.flatMapLatest { docId ->
+            if (docId == null) {
+                flowOf(Triple(emptyList(), emptyList(), emptyList()))
+            } else {
+                repository.observeActiveBundle(docId)
             }
         }
-    }
+        combine(docsPairFlow, bundleFlow) { (docs, active), bundle ->
+            ActiveDocumentBundle(docs, active, bundle.first, bundle.second, bundle.third)
+        }
+    }.shareIn(
+        scope = viewModelScope,
+        started = SharingStarted.Eagerly,
+        replay = 1,
+    )
 
     private data class ActiveDocumentBundle(
         val docs: List<ManuscriptDocument>,

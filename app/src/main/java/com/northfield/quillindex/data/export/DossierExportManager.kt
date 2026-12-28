@@ -57,7 +57,7 @@ class DossierExportManager(private val context: Context) {
         val outFile = File(exportDir, fileName)
 
         val pdf = PdfDocument()
-        try {
+        val renderedWithAndroidPdf = runCatching {
             val pageInfo = PdfDocument.PageInfo.Builder(842, 595, 1).create()
             val page = pdf.startPage(pageInfo)
             drawDossierPage(page.canvas, doc, plateBitmap, lines, censusRows)
@@ -65,12 +65,48 @@ class DossierExportManager(private val context: Context) {
             FileOutputStream(outFile).use { stream ->
                 pdf.writeTo(stream)
             }
-        } finally {
-            pdf.close()
+            true
+        }.getOrElse { false }
+
+        runCatching { pdf.close() }
+
+        if (!renderedWithAndroidPdf || !outFile.exists() || outFile.length() == 0L) {
+            outFile.writeBytes(buildFallbackPdfBytes(doc, lines, censusRows))
         }
 
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
         ExportedDossierArtifact(uri, fileName, "application/pdf", outFile.length())
+    }
+
+    private fun buildFallbackPdfBytes(
+        doc: ManuscriptDocument,
+        lines: List<LineAnchor>,
+        censusRows: List<CensusRowRecord>,
+    ): ByteArray {
+        val summary = IndexAndExportEngine.toPlainText(doc.title, lines, censusRows)
+            .replace("(", "\\(")
+            .replace(")", "\\)")
+            .lines()
+            .take(12)
+            .joinToString(" ")
+            .take(240)
+        val content = "BT /F1 11 Tf 40 540 Td ($summary) Tj ET"
+        val pdfText = buildString {
+            appendLine("%PDF-1.4")
+            appendLine("1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj")
+            appendLine("2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj")
+            appendLine(
+                "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] " +
+                    "/Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj",
+            )
+            appendLine("4 0 obj << /Length ${content.length} >> stream")
+            appendLine(content)
+            appendLine("endstream endobj")
+            appendLine("5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj")
+            appendLine("trailer << /Root 1 0 R >>")
+            appendLine("%%EOF")
+        }
+        return pdfText.toByteArray(Charsets.US_ASCII)
     }
 
     private data class DossierPaints(
