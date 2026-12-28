@@ -21,13 +21,9 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) {
             handleIncomingIntent(intent)
         }
-        val actionHint = intent?.getStringExtra("extra_shortcut_action")
 
         setContent {
-            QuillIndexApp(
-                viewModel = viewModel,
-                launchActionHint = actionHint,
-            )
+            QuillIndexApp(viewModel = viewModel)
         }
     }
 
@@ -44,6 +40,10 @@ class MainActivity : ComponentActivity() {
 
     private fun handleIncomingIntent(intent: Intent?) {
         if (intent == null) return
+        val actionHint = intent.getStringExtra("extra_shortcut_action")
+        if (!actionHint.isNullOrBlank()) {
+            viewModel.handleShortcutAction(actionHint)
+        }
         val imageUri: Uri? = when (intent.action) {
             Intent.ACTION_SEND -> {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

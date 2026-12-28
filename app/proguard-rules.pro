@@ -33,8 +33,8 @@
 
 # Firebase AI Logic, Auth & Firestore
 -keepattributes Exceptions
--keepclassmembers class com.google.firebase.ai.** { *; }
--keepclassmembers class com.google.firebase.firestore.** { *; }
+-keep class com.google.firebase.ai.** { *; }
+-keep class com.google.firebase.firestore.** { *; }
 -dontwarn com.google.firebase.**
 -dontwarn com.google.android.gms.**
 

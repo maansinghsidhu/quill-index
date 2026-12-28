@@ -1,9 +1,12 @@
 package com.northfield.quillindex.ui
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -54,7 +57,6 @@ import com.northfield.quillindex.ui.theme.QuillIndexTheme
 @Composable
 fun QuillIndexApp(
     viewModel: QuillIndexViewModel,
-    launchActionHint: String? = null,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -76,10 +78,32 @@ fun QuillIndexApp(
         }
     }
 
-    LaunchedEffect(launchActionHint) {
-        when (launchActionHint) {
-            "index" -> viewModel.navigateTo(WorkbenchDestination.INDEX)
-            "import" -> photoPickerLauncher.launch(
+    val cameraPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) {
+            cameraPreviewLauncher.launch(null)
+        } else {
+            viewModel.notifyCameraPermissionNeeded()
+        }
+    }
+
+    val launchCameraScan: () -> Unit = {
+        val granted = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.CAMERA,
+        ) == PackageManager.PERMISSION_GRANTED
+        if (granted) {
+            cameraPreviewLauncher.launch(null)
+        } else {
+            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    LaunchedEffect(state.pendingPickerLaunch) {
+        if (state.pendingPickerLaunch) {
+            viewModel.consumePendingPickerLaunch()
+            photoPickerLauncher.launch(
                 PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
             )
         }
@@ -130,7 +154,7 @@ fun QuillIndexApp(
                             PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
                         )
                     },
-                    onCaptureCamera = { cameraPreviewLauncher.launch(null) },
+                    onCaptureCamera = launchCameraScan,
                     onTranscribeAi = viewModel::runAiPaleographyTranscribe,
                     onOpenExport = { viewModel.setExportSheetVisible(true) },
                     onEditorModeChange = viewModel::setEditorMode,

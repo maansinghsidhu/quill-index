@@ -1,0 +1,31 @@
+appId: com.northfield.quillindex
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "canvas_ink_workbench"
+    timeout: 15000
+- assertVisible:
+    id: "btn_ai_transcribe"
+- tapOn:
+    id: "chip_preset_bleed_through"
+- tapOn:
+    id: "btn_toggle_crop"
+- tapOn:
+    id: "btn_toggle_grid"
+- swipe:
+    start: "55%, 34%"
+    end: "76%, 34%"
+    duration: 400
+- takeScreenshot: "01-ink-filter-enhance-crop"
+- swipe:
+    start: "8%, 78%"
+    end: "8%, 28%"
+    duration: 450
+- extendedWaitUntil:
+    visible:
+      id: "line_card_1"
+    timeout: 8000
+- assertVisible:
+    id: "line_card_1"

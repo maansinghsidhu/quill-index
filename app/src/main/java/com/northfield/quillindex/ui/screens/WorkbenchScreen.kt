@@ -396,7 +396,6 @@ private fun CursiveLinesPane(
         lines.forEachIndexed { idx, line ->
             val isActive = idx == activeLineIndex
             Card(
-                onClick = { onSelectLine(idx) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("line_card_${line.lineNumber}"),
@@ -420,21 +419,32 @@ private fun CursiveLinesPane(
                     modifier = Modifier.padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
+                    Surface(
+                        onClick = { onSelectLine(idx) },
+                        shape = RoundedCornerShape(8.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp),
                     ) {
-                        Text(
-                            text = stringResource(R.string.label_line_badge, line.lineNumber),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(
-                            text = stringResource(R.string.label_confidence_tag, line.confidence),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 10.dp, vertical = 8.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.label_line_badge, line.lineNumber),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(
+                                text = stringResource(R.string.label_confidence_tag, line.confidence),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                     OutlinedTextField(
                         value = line.text,
@@ -566,23 +576,18 @@ private fun CensusGridPane(
                             .fillMaxWidth()
                             .testTag("input_census_name_${row.rowOrder}"),
                     )
-                    Row(
+                    OutlinedTextField(
+                        value = row.age,
+                        onValueChange = { onUpdateRow(row.copy(age = it)) },
+                        label = { Text(stringResource(R.string.census_col_age)) },
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        OutlinedTextField(
-                            value = row.age,
-                            onValueChange = { onUpdateRow(row.copy(age = it)) },
-                            label = { Text(stringResource(R.string.census_col_age)) },
-                            modifier = Modifier.weight(0.35f),
-                        )
-                        OutlinedTextField(
-                            value = row.birthplace,
-                            onValueChange = { onUpdateRow(row.copy(birthplace = it)) },
-                            label = { Text(stringResource(R.string.census_col_birthplace)) },
-                            modifier = Modifier.weight(0.65f),
-                        )
-                    }
+                    )
+                    OutlinedTextField(
+                        value = row.birthplace,
+                        onValueChange = { onUpdateRow(row.copy(birthplace = it)) },
+                        label = { Text(stringResource(R.string.census_col_birthplace)) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                     OutlinedTextField(
                         value = row.occupation,
                         onValueChange = { onUpdateRow(row.copy(occupation = it)) },

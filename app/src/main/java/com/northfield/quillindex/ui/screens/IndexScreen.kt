@@ -227,6 +227,9 @@ private fun IndexHitCard(
                     text = hit.term,
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp),
                 )
                 Text(
                     text = hit.lineRef,
