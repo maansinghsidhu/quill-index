@@ -16,5 +16,5 @@ Northfield Software LTD ("biz" veya "bizim"), QuillIndex'i çevrimdışı öncel
 
 ## Bize Ulaşın
 Herhangi bir sorunuz varsa, bizimle şu adresten iletişime geçin:
-- **E-posta:** maanindersinghsidhu@gmail.com
+- **E-posta:** support@northfieldsoftware.co.uk
 - **Adres:** 89 Queens Head Road, Birmingham, UK

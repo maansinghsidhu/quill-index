@@ -16,5 +16,5 @@ Northfield Software LTD ("kami", atau "milik kami") membangun QuillIndex sebagai
 
 ## Hubungi Kami
 Jika Anda memiliki pertanyaan, hubungi kami di:
-- **Email:** maanindersinghsidhu@gmail.com
+- **Email:** support@northfieldsoftware.co.uk
 - **Alamat:** 89 Queens Head Road, Birmingham, UK

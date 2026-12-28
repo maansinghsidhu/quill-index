@@ -14,10 +14,11 @@ appId: com.northfield.quillindex
     start: "8%, 78%"
     end: "8%, 25%"
     duration: 450
-- extendedWaitUntil:
-    visible:
+- scrollUntilVisible:
+    element:
       id: "tab_census_grid"
-    timeout: 8000
+    direction: DOWN
+    timeout: 12000
 - tapOn:
     id: "tab_census_grid"
 - extendedWaitUntil:
@@ -26,22 +27,18 @@ appId: com.northfield.quillindex
     timeout: 8000
 - tapOn:
     id: "btn_add_census_row"
-- swipe:
-    start: "8%, 78%"
-    end: "8%, 35%"
-    duration: 400
-- extendedWaitUntil:
-    visible:
+- scrollUntilVisible:
+    element:
       id: "census_row_5"
-    timeout: 8000
-- swipe:
-    start: "8%, 30%"
-    end: "8%, 85%"
-    duration: 450
-- extendedWaitUntil:
-    visible:
+    direction: DOWN
+    timeout: 15000
+- assertVisible:
+    id: "census_row_5"
+- scrollUntilVisible:
+    element:
       id: "btn_export_sheet"
-    timeout: 8000
+    direction: UP
+    timeout: 15000
 - tapOn:
     id: "btn_export_sheet"
 - extendedWaitUntil:

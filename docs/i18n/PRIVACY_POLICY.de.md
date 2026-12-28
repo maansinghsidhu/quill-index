@@ -2,7 +2,7 @@
 
 **Gültig ab:** 28. Dezember 2026  
 **Entwickler:** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**Kontakt:** `maanindersinghsidhu@gmail.com` · `+447821354276`
+**Kontakt:** `support@northfieldsoftware.co.uk` · `+447821354276`
 
 ## 1. Lokale Offline-Speicherung
 QuillIndex arbeitet standardmäßig offline. Scans, CLAHE-Filtereinstellungen, Transkripte, Zensuszeilen und Namensindizes werden lokal auf Ihrem Gerät in der privaten Room-Datenbank und den DataStore-Einstellungen gespeichert.
@@ -17,4 +17,4 @@ QuillIndex arbeitet standardmäßig offline. Scans, CLAHE-Filtereinstellungen, T
 - QuillIndex enthält **keinerlei Werbung** und **keine Tracking-SDKs von Drittanbietern**.
 
 ## 4. Datenlöschung
-Sie können sich abmelden, lokale Folios löschen oder die vollständige Löschung von Cloud-Datensätzen unter `maanindersinghsidhu@gmail.com` anfordern.
+Sie können sich abmelden, lokale Folios löschen oder die vollständige Löschung von Cloud-Datensätzen unter `support@northfieldsoftware.co.uk` anfordern.

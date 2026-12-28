@@ -2,7 +2,7 @@
 
 **発効日：** 2026年12月28日  
 **開発者：** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**連絡先：** `maanindersinghsidhu@gmail.com` · `+447821354276`
+**連絡先：** `support@northfieldsoftware.co.uk` · `+447821354276`
 
 ## 1. オフラインファーストのローカルストレージ
 QuillIndexはデフォルトでオフラインで動作します。スキャン、CLAHEフィルター設定、文字起こし、姓の索引は、アプリのプライベートRoomデータベースおよびDataStore設定にローカルに保存されます。
@@ -17,4 +17,4 @@ QuillIndexはデフォルトでオフラインで動作します。スキャン�
 - QuillIndexには、**広告およびサードパーティ製の行動分析SDKは一切含まれていません**。
 
 ## 4. データ削除
-`maanindersinghsidhu@gmail.com` にご連絡いただくことで、いつでもサインアウト、サンプル資料の消去、クラウド同期レコードの完全削除を要求できます。
+`support@northfieldsoftware.co.uk` にご連絡いただくことで、いつでもサインアウト、サンプル資料の消去、クラウド同期レコードの完全削除を要求できます。

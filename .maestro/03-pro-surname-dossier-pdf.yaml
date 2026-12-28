@@ -20,6 +20,10 @@ appId: com.northfield.quillindex
     timeout: 8000
 - assertVisible:
     id: "plan_quillindex_pro_yearly"
+- extendedWaitUntil:
+    visible:
+      id: "btn_close_paywall_sheet"
+    timeout: 8000
 - tapOn:
     id: "btn_close_paywall_sheet"
 - tapOn:
