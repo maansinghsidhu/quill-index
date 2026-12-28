@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuillIndex</string>
+    <string name="nav_workbench">工作台</string>
+    <string name="nav_index">索引</string>
+    <string name="nav_settings">设置</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">升级至 Pro</string>
+
+    <string name="action_import_scan">导入扫描</string>
+    <string name="action_capture_scan">相机</string>
+    <string name="action_ai_transcribe">识别手迹</string>
+    <string name="action_ai_transcribing">正在解码墨迹…</string>
+    <string name="action_export_dossier">导出</string>
+    <string name="action_toggle_crop">裁剪画面</string>
+    <string name="action_toggle_grid">普查网格</string>
+    <string name="action_slice_columns">切分表格网格</string>
+    <string name="action_add_census_row">添加行</string>
+    <string name="action_restore_purchases">恢复购买</string>
+    <string name="action_open_paywall">查看 Pro 方案</string>
+    <string name="action_glossary">历史术语表</string>
+    <string name="action_reset_samples">恢复示例文档</string>
+    <string name="action_close">关闭</string>
+
+    <string name="preset_iron_gall">铁倍附墨水</string>
+    <string name="preset_faded_pencil">褪色铅笔</string>
+    <string name="preset_bleed_through">防墨水透背</string>
+    <string name="preset_census_ledger">普查账簿</string>
+
+    <string name="label_split_original">原图</string>
+    <string name="label_split_enhanced">增强</string>
+    <string name="label_contrast_slider">墨迹对比度</string>
+    <string name="label_stain_slider">去除污渍</string>
+    <string name="label_bleed_slider">抑制透背</string>
+    <string name="label_percent_value" formatted="false">%d%%</string>
+    <string name="label_line_badge">L%02d</string>
+    <string name="label_confidence_tag" formatted="false">置信度 %d%%</string>
+
+    <string name="tab_cursive_lines">行识别转录</string>
+    <string name="tab_census_grid">普查表格列</string>
+    <string name="hint_edit_line">编辑草书识别行…</string>
+    <string name="empty_lines_title">尚未锚定行</string>
+    <string name="empty_lines_body">导入手稿扫描件或运行“识别手迹”来锚定行。</string>
+    <string name="empty_census_title">未切分普查行</string>
+    <string name="empty_census_body">使用表格切分或手动添加普查账簿行。</string>
+
+    <string name="census_col_line">行</string>
+    <string name="census_col_name">姓氏与名字</string>
+    <string name="census_col_age">年龄</string>
+    <string name="census_col_birthplace">出生地</string>
+    <string name="census_col_occupation">职业</string>
+    <string name="census_divider_nudge_left">向左微调列分隔线</string>
+    <string name="census_divider_nudge_right">向右微调列分隔线</string>
+
+    <string name="index_title">档案姓氏与地点索引</string>
+    <string name="index_search_hint">搜索姓氏、日期或教区…</string>
+    <string name="index_filter_all">全部</string>
+    <string name="index_filter_surname">姓氏</string>
+    <string name="index_filter_date">日期</string>
+    <string name="index_filter_place">地点</string>
+    <string name="index_scope_free">当前文档索引 · 升级至 Pro 解锁跨文档归档</string>
+    <string name="index_scope_pro">跨文档 Pro 档案库已激活</string>
+    <string name="index_empty">未找到匹配的姓氏、日期或地点。</string>
+
+    <string name="export_sheet_title">导出档案输出</string>
+    <string name="export_markdown_title">Markdown 转录本 (.md)</string>
+    <string name="export_markdown_sub">免费 · 行锚定正文与普查表格</string>
+    <string name="export_csv_title">普查 CSV 表格 (.csv)</string>
+    <string name="export_csv_sub">免费 · 公式安全的电子表格导出</string>
+    <string name="export_pdf_title">对照 PDF 档案 (.pdf)</string>
+    <string name="export_pdf_sub">Pro · 原图与行锚定转录本左右对照</string>
+    <string name="export_zip_title">研究压缩包 (.zip)</string>
+    <string name="export_zip_sub">Pro · 增强 PNG、Markdown、CSV 与 PDF</string>
+    <string name="export_last_ready">准备好分享: %1$s</string>
+    <string name="action_share_artifact">分享文件</string>
+
+    <string name="paywall_title">QuillIndex Pro</string>
+    <string name="paywall_subtitle">解锁 Gemini 2.5 Flash 古文字识别、对照 PDF 档案、跨文档姓氏索引与多设备云端备份。</string>
+    <string name="plan_monthly_title">月度通行证</string>
+    <string name="plan_yearly_title">年度档案库</string>
+    <string name="plan_yearly_badge">最超值</string>
+    <string name="plan_lifetime_title">永久买断</string>
+    <string name="plan_subscribe_cta">选择方案</string>
+
+    <string name="settings_title">账簿与档案设置</string>
+    <string name="settings_pro_section">商业授权与计费</string>
+    <string name="settings_debug_pro_label">调试 / QA Pro 预览</string>
+    <string name="settings_debug_pro_sub">在本地开启 Pro 功能以便离线验证</string>
+    <string name="settings_cloud_section">多设备家谱同步</string>
+    <string name="settings_cloud_signed_out">可选的 Google 登录可将文档和姓氏索引同步至您的私密云端账簿。</string>
+    <string name="settings_cloud_signed_in">已登录为 %1$s</string>
+    <string name="settings_sign_in_google">使用 Google 登录</string>
+    <string name="settings_sign_out">登出</string>
+    <string name="settings_sync_now">立即同步档案</string>
+    <string name="settings_appearance_section">外观与辅助功能</string>
+    <string name="settings_theme_system">跟随系统</string>
+    <string name="settings_theme_light">羊皮纸浅色</string>
+    <string name="settings_theme_dark">胡桃木深色</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_dynamic_color_sub">将系统壁纸色调融入手稿表面</string>
+    <string name="settings_privacy_policy">隐私政策</string>
+    <string name="settings_privacy_url" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#quill-index</string>
+
+    <string name="glossary_title">历史古文字简写术语</string>
+    <string name="glossary_subtitle">解码信件与普查账簿中常见的 18 至 20 世纪书记员速记。</string>
+
+    <string name="widget_title">QuillIndex 文件夹</string>
+    <string name="widget_surnames_count">已索引条目 %1$d 个</string>
+    <string name="widget_open_workbench">打开工作台</string>
+
+    <string name="shortcut_import_short">导入扫描</string>
+    <string name="shortcut_import_long">导入档案扫描件</string>
+    <string name="shortcut_index_short">姓氏索引</string>
+    <string name="shortcut_index_long">搜索姓氏索引</string>
+
+    <string name="cd_plate_canvas">交互式历史手稿原图与双屏对比器</string>
+    <string name="cd_document_selector">选择历史手稿卷宗</string>
+</resources>

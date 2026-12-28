@@ -1,0 +1,5 @@
+Initial 1.0.0 release of QuillIndex:
+- On-device CLAHE archival ink-bleed contrast and stain-removal workbench
+- Line-anchored cursive transcription editor and census-column grid slicer
+- Local surname, date, and place index with historical abbreviations glossary
+- Markdown and sanitized CSV export plus optional Pro Gemini 2.5 Flash paleography, PDF dossiers, and cloud sync

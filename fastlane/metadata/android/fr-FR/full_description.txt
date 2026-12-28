@@ -1,0 +1,15 @@
+QuillIndex transforme des lettres cursives du XIXe siècle, des cartes postales anciennes et des registres de recensement en dossiers généalogiques structurés et interrogeables.
+
+Pourquoi les généalogistes et archivistes choisissent QuillIndex :
+• Canevas interactif de contraste et de suppression des taches : L’adaptation CLAHE et l’isolation de l’encre méta-gallo-ferrique clarifient l’écriture estompée et réduisent les transparences du verso.
+• Atelier de défilement divisé et synchronisé : Comparez le scan original à la planche améliorée grâce à un rideau coulissant, touchez n’importe quelle ligne pour accéder au texte et modifiez directement.
+• Découpeur guidé de colonnes de recensement : Divisez les larges pages en colonnes nettes (Ligne, Nom & Prénom, Âge, Lieu de naissance, Profession) et exportez en CSV ou Markdown sans contrainte de compte.
+• Index local instantané de noms, dates et lieux : Recherchez à travers les patronymes de votre folio et consultez le glossaire des abréviations historiques intégré.
+• Sélecteur de photos sans permission intrusive et partage : Importez directement depuis votre galerie ou partagez n’importe quelle image. Widget d’écran d’accueil inclus.
+
+QuillIndex Pro (Optionnel) :
+• Moteur de paléographie Gemini 2.5 Flash : IA multimodale optimisée pour l’écriture historique, restituant des lignes étiquetées par niveau de confiance.
+• Dossier PDF comparatif et lot ZIP : Exportez un PDF archivistique associant la planche originale au texte transcrit, ou partagez l’archive ZIP complète.
+• Indexation globale multi-document et sauvegarde cloud sécurisée avec connexion Google optionnelle.
+
+Outils 100 % hors-ligne, zéro publicité et aucun mur de connexion obligatoire.

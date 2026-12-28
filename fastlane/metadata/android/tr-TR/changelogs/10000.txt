@@ -1,0 +1,5 @@
+QuillIndex ilk 1.0.0 sürümü:
+- Cihaz içi CLAHE arşiv mürekkep sızması kontrastı ve leke temizleme çalışma tezgahı
+- Satır bağlantılı el yazısı transkript düzenleyicisi ve nüfus sayımı sütun ızgarası bölücü
+- Tarihi kısaltmalar sözlüğü ile yerel soyadı, tarih ve yer dizini
+- Markdown ve temizlenmiş CSV dışa aktarımı artı isteğe bağlı Pro Gemini 2.5 Flash paleografi, PDF dosyaları ve bulut eşitlemesi

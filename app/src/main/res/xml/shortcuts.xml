@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="import_scan"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_import_short"
+        android:shortcutLongLabel="@string/shortcut_import_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.quillindex"
+            android:targetClass="com.northfield.quillindex.MainActivity">
+            <extra android:name="extra_shortcut_action" android:value="import" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="surname_index"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_index_short"
+        android:shortcutLongLabel="@string/shortcut_index_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.quillindex"
+            android:targetClass="com.northfield.quillindex.MainActivity">
+            <extra android:name="extra_shortcut_action" android:value="index" />
+        </intent>
+    </shortcut>
+</shortcuts>

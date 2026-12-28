@@ -1,0 +1,15 @@
+QuillIndex, soluk 19. yüzyıl el yazısı mektuplarını, antika kartpostalları ve çok sütunlu nüfus sayım defterlerini yapılandırılmış, aranabilir soy ağacı kayıtlarına dönüştürür.
+
+Soybilimcilerin ve arşivcilerin QuillIndex'i seçme nedenleri:
+• Canlı Mürekkep Sızması ve Leke Temizleme Tuvali: Cihaz içi CLAHE uyarlamalı kontrast ve demir-galla kanal izolasyonu, okumadan veya transkribe etmeden önce silik el yazısını netleştirir ve arka sayfa sızmalarını azaltır.
+• Senkronize Bölünmüş Kaydırma Çalışma Tezgahı: Sürüklenebilir bir perde ile orijinal taramayı geliştirilmiş plakanın yanında karşılaştırın, doğrudan o transkript satırına atlamak için herhangi bir satır sınırlama kutusuna dokunun ve satır satır düzenleyin.
+• Rehberli Nüfus Sayımı Sütun Izgarası Bölücü: Geniş nüfus sayımı sayfalarını temiz sütunlara bölün (Satır, Soyadı & Adı, Yaş, Doğum Yeri, Meslek) ve sıfır kayıt duvarıyla formül güvenli CSV veya Markdown dışa aktarın.
+• Anında Yerel Soyadı, Tarih ve Yer Dizini: Aktif folyonuz içindeki adlarda, tarihlerde ve mahallelerde arama yapın, ayrıca yerleşik Tarihi Kısaltmalar Sözlüğüne (do., Xber, inst., ult., aet., viz.) danışın.
+• İzin Gerektirmeyen Fotoğraf Seçici ve Paylaşım Hedefi: Galerinizden doğrudan taramalar içe aktarın veya herhangi bir görseli QuillIndex'e paylaşın. Jetpack Glance ana ekran folio widget'ını içerir.
+
+QuillIndex Pro (İsteğe Bağlı Yükseltme):
+• Gemini 2.5 Flash Paleografi Motoru: Tarihi el yazısı için ayarlanmış, güven etiketli satırlar ve yapılandırılmış nüfus sayım sütunları döndüren çok modlu yapay zeka transkripsiyonu.
+• Yan Yana PDF Dosyası ve ZIP Araştırma Paketi: Geliştirilmiş plakayı satır bağlantılı transkriptin yanında eşleştiren bir arşiv PDF'i dışa aktarın veya tam bir ZIP paketi paylaşın.
+• Belgeler Arası Soyadı Dizini ve Çok Cihazlı Eşitleme: Tüm arşivinizde soyadlarını arayın ve isteğe bağlı Google girişi ile güvenli bir şekilde yedekleyin.
+
+%100 çevrimdışı çalışabilen temel araçlar, sıfır reklam ve zorunlu oturum açma yok.

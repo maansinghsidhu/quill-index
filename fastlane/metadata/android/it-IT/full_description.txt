@@ -1,0 +1,15 @@
+QuillIndex trasforma lettere sbiadite del XIX secolo, cartoline antiche e registri di censimento a più colonne in record genealogici strutturati e ricercabili.
+
+Perché storici e genealogisti scelgono QuillIndex:
+• Canvas interattivo per rimozione macchie e sbavature d'inchiostro: Contrasto CLAHE adattivo su dispositivo per chiarire la grafia sbiadita prima della lettura.
+• Banco di lavoro a scorrimento diviso: Confronta la scansione originale accanto alla tavola migliorata con una tendina scorrevole ed edita riga per riga.
+• Tagliagriglia guidato per censimenti: Suddividi pagine ampie in colonne pulite (Riga, Cognome e Nome, Età, Luogo di nascita, Professione) ed esporta CSV o Markdown.
+• Indice locale istantaneo di cognomi, date e luoghi: Cerca tra i nomi e consulta il glossario delle abbreviazioni storiche integrato.
+• Selettore foto senza permessi e condivisione: Importa scansioni dalla galleria o condividi qualsiasi immagine. Include un widget Glance per la schermata Home.
+
+QuillIndex Pro:
+• Motore paleografico Gemini 2.5 Flash: Trascrizione AI multimodale ottimizzata per la grafia storica con tag di confidenza.
+• Dossier PDF affiancati e pacchetti ZIP di ricerca.
+• Indicizzazione incrociata dei cognomi e sincronizzazione cloud multi-dispositivo opzionale con accesso Google.
+
+Funzioni core 100% offline, zero pubblicità e nessun login obbligatorio.

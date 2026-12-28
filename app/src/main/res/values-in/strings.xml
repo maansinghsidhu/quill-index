@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuillIndex</string>
+    <string name="nav_workbench">Meja Kerja</string>
+    <string name="nav_index">Indeks</string>
+    <string name="nav_settings">Pengaturan</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">Beralih ke Pro</string>
+
+    <string name="action_import_scan">Impor Pindai</string>
+    <string name="action_capture_scan">Kamera</string>
+    <string name="action_ai_transcribe">Transkripsi Lembaran</string>
+    <string name="action_ai_transcribing">Mendekode Tinta…</string>
+    <string name="action_export_dossier">Ekspor</string>
+    <string name="action_toggle_crop">Bingkai Pangkas</string>
+    <string name="action_toggle_grid">Kisi Sensus</string>
+    <string name="action_slice_columns">Iris Baris ke Kisi</string>
+    <string name="action_add_census_row">Tambah Baris</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian</string>
+    <string name="action_open_paywall">Lihat Paket Pro</string>
+    <string name="action_glossary">Glosarium Historis</string>
+    <string name="action_reset_samples">Pulihkan Folio Sampel</string>
+    <string name="action_close">Tutup</string>
+
+    <string name="preset_iron_gall">Gal Besi</string>
+    <string name="preset_faded_pencil">Pensil Pudar</string>
+    <string name="preset_bleed_through">Tembus Tinta</string>
+    <string name="preset_census_ledger">Buku Sensus</string>
+
+    <string name="label_split_original">ASLI</string>
+    <string name="label_split_enhanced">DIINGATKAN</string> <!-- enhanced -> ditingkatkan -->
+    <string name="label_contrast_slider">Kontras Tembus Tinta</string>
+    <string name="label_stain_slider">Penghilang Noda</string>
+    <string name="label_bleed_slider">Peredam Tembus Tinta</string>
+    <string name="label_percent_value" formatted="false">%d%%</string>
+    <string name="label_line_badge">L%02d</string>
+    <string name="label_confidence_tag" formatted="false">keyakinan %d%%</string>
+
+    <string name="tab_cursive_lines">Transkrip Baris</string>
+    <string name="tab_census_grid">Kolom Sensus</string>
+    <string name="hint_edit_line">Edit baris sambung yang ditranskripsi…</string>
+    <string name="empty_lines_title">Belum ada baris yang ditautkan</string>
+    <string name="empty_lines_body">Impor pindaian naskah atau jalankan Transkripsi Lembaran untuk menautkan baris.</string>
+    <string name="empty_census_title">Belum ada baris sensus yang diiris</string>
+    <string name="empty_census_body">Gunakan Iris Baris ke Kisi atau tambahkan baris buku besar sensus manual.</string>
+
+    <string name="census_col_line">Baris</string>
+    <string name="census_col_name">Nama Keluarga &amp; Depan</string>
+    <string name="census_col_age">Usia</string>
+    <string name="census_col_birthplace">Tempat Lahir</string>
+    <string name="census_col_occupation">Pekerjaan</string>
+    <string name="census_divider_nudge_left">Geser pembagi kolom ke kiri</string>
+    <string name="census_divider_nudge_right">Geser pembagi kolom ke kanan</string>
+
+    <string name="index_title">Indeks Nama Keluarga &amp; Tempat Arsip</string>
+    <string name="index_search_hint">Cari nama keluarga, tanggal, atau paroki…</string>
+    <string name="index_filter_all">Semua</string>
+    <string name="index_filter_surname">Nama Keluarga</string>
+    <string name="index_filter_date">Tanggal</string>
+    <string name="index_filter_place">Tempat</string>
+    <string name="index_scope_free">Indeks dokumen aktif · Tingkatkan ke Pro untuk arsip lintas dokumen</string>
+    <string name="index_scope_pro">Arsip Pro lintas dokumen aktif</string>
+    <string name="index_empty">Tidak ada nama keluarga, tanggal, atau tempat yang cocok ditemukan.</string>
+
+    <string name="export_sheet_title">Ekspor Output Arsip</string>
+    <string name="export_markdown_title">Transkrip Markdown (.md)</string>
+    <string name="export_markdown_sub">Gratis · Prosa tertaut baris dan tabel sensus</string>
+    <string name="export_csv_title">CSV Sensus Tersanitasi (.csv)</string>
+    <string name="export_csv_sub">Gratis · Ekspor spreadsheet aman formula</string>
+    <string name="export_pdf_title">Dossier PDF Berdampingan (.pdf)</string>
+    <string name="export_pdf_sub">Pro · Pelat asli di sebelah transkrip tertaut baris</string>
+    <string name="export_zip_title">Bundel Riset (.zip)</string>
+    <string name="export_zip_sub">Pro · PNG yang ditingkatkan, Markdown, CSV, dan dossier PDF</string>
+    <string name="export_last_ready">Siap dibagikan: %1$s</string>
+    <string name="action_share_artifact">Bagikan File</string>
+
+    <string name="paywall_title">QuillIndex Pro</string>
+    <string name="paywall_subtitle">Buka paleografi Gemini 2.5 Flash, dossier PDF berdampingan, indeks nama keluarga lintas dokumen, dan cadangan cloud lintas perangkat.</string>
+    <string name="plan_monthly_title">Tiket Bulanan</string>
+    <string name="plan_yearly_title">Arsip Tahunan</string>
+    <string name="plan_yearly_badge">Nilai Terbaik</string>
+    <string name="plan_lifetime_title">Buka Kunci Seumur Hidup</string>
+    <string name="plan_subscribe_cta">Pilih Paket</string>
+
+    <string name="settings_title">Pengaturan Buku Besar &amp; Arsip</string>
+    <string name="settings_pro_section">Hak Komersial &amp; Penagihan</string>
+    <string name="settings_debug_pro_label">Pratinjau Debug / QA Pro</string>
+    <string name="settings_debug_pro_sub">Alihkan fitur Pro secara lokal untuk verifikasi offline</string>
+    <string name="settings_cloud_section">Sinkronisasi Silsilah Lintas Perangkat</string>
+    <string name="settings_cloud_signed_out">Masuk Google opsional menyinkronkan dokumen dan indeks nama keluarga ke buku besar cloud pribadi Anda.</string>
+    <string name="settings_cloud_signed_in">Masuk sebagai %1$s</string>
+    <string name="settings_sign_in_google">Masuk dengan Google</string>
+    <string name="settings_sign_out">Keluar</string>
+    <string name="settings_sync_now">Sinkronkan Arsip Sekarang</string>
+    <string name="settings_appearance_section">Tampilan &amp; Aksesibilitas</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Vellum Terang</string>
+    <string name="settings_theme_dark">Walnut Gelap</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_sub">Padukan nada wallpaper sistem dengan permukaan buku besar</string>
+    <string name="settings_privacy_policy">Kebijakan Privasi</string>
+    <string name="settings_privacy_url" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#quill-index</string>
+
+    <string name="glossary_title">Singkatan Paleografi Historis</string>
+    <string name="glossary_subtitle">Dekode singkatan juru tulis abad ke-18 hingga ke-20 yang ditemukan dalam surat dan buku besar sensus.</string>
+
+    <string name="widget_title">Folio QuillIndex</string>
+    <string name="widget_surnames_count">%1$d entri terindeks</string>
+    <string name="widget_open_workbench">Buka Meja Kerja</string>
+
+    <string name="shortcut_import_short">Impor Pindai</string>
+    <string name="shortcut_import_long">Impor Pindai Arsip</string>
+    <string name="shortcut_index_short">Indeks Nama Keluarga</string>
+    <string name="shortcut_index_long">Cari Indeks Nama Keluarga</string>
+
+    <string name="cd_plate_canvas">Pelat naskah arsip interaktif dan pembanding terpisah</string>
+    <string name="cd_document_selector">Pilih folio naskah arsip</string>
+</resources>

@@ -1,0 +1,15 @@
+QuillIndex convierte cartas manuscritas descoloridas del siglo XIX, postales antiguas y libros de censos multiconceptuales en registros genealógicos estructurados y buscables.
+
+Por qué los genealogistas y archivistas eligen QuillIndex:
+• Lienzo interactivo de contraste y eliminación de manchas: La compensación adaptativa CLAHE y el aislamiento de canales de tinta ferrogálica aclaran la escritura tenue y reducen la transparencia del reverso.
+• Banco de trabajo de desplazamiento dividido sincronizado: Compara el escaneo original junto a la plancha mejorada con una cortina deslizante, toca cualquier línea para saltar al texto y edita línea por línea.
+• Divisor de columnas de censo guiado: Divide páginas anchas de censos en columnas limpias (Línea, Apellidos y Nombre, Edad, Lugar de nacimiento, Ocupación) y exporta CSV seguro o Markdown sin registro obligatorio.
+• Índice instantáneo local de apellidos, fechas y lugares: Busca nombres, fechas y parroquias en tu folio activo, además de consultar el glosario de abreviaturas históricas integrado.
+• Selector de fotos sin permisos y recurso compartido: Importa escaneos directamente de tu galería o comparte cualquier imagen en QuillIndex. Incluye widget Glance.
+
+QuillIndex Pro (Actualización opcional):
+• Motor de paleografía Gemini 2.5 Flash: Transcripción multilingüe e IA multimodal optimizada para escritura histórica, con etiquetas de confianza.
+• Dossier PDF lado a lado y paquete ZIP: Exporta un PDF archivístico que empareja la plancha original con la transcripción anclada por líneas.
+• Índice de apellidos en todo el archivo y sincronización multidispositivo con inicio de sesión opcional de Google.
+
+Herramientas 100% sin conexión, sin anuncios y sin muro de inicio de sesión obligatorio.
