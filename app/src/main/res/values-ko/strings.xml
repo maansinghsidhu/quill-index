@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuillIndex</string>
+    <string name="nav_workbench">작업대</string>
+    <string name="nav_index">색인</string>
+    <string name="nav_settings">설정</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">Pro로 업그레이드</string>
+
+    <string name="action_import_scan">스캔 가져오기</string>
+    <string name="action_capture_scan">카메라</string>
+    <string name="action_ai_transcribe">페이지 필사</string>
+    <string name="action_ai_transcribing">잉크 해독 중…</string>
+    <string name="action_export_dossier">내보내기</string>
+    <string name="action_toggle_crop">프레임 자르기</string>
+    <string name="action_toggle_grid">인구조사 그리드</string>
+    <string name="action_slice_columns">행을 그리드로 나누기</string>
+    <string name="action_add_census_row">행 추가</string>
+    <string name="action_restore_purchases">구매 복원</string>
+    <string name="action_open_paywall">Pro 플랜 보기</string>
+    <string name="action_glossary">역사적 용어집</string>
+    <string name="action_reset_samples">샘플 사본 복원</string>
+    <string name="action_close">닫기</string>
+
+    <string name="preset_iron_gall">철분진 잉크</string>
+    <string name="preset_faded_pencil">희미한 연필</string>
+    <string name="preset_bleed_through">배어 나옴 방지</string>
+    <string name="preset_census_ledger">인구조사 대장</string>
+
+    <string name="label_split_original">원본</string>
+    <string name="label_split_enhanced">보정됨</string>
+    <string name="label_contrast_slider">잉크 번짐 대비</string>
+    <string name="label_stain_slider">얼룩 제거</string>
+    <string name="label_bleed_slider">배어 나옴 억제</string>
+    <string name="label_percent_value" formatted="false">%d%%</string>
+    <string name="label_line_badge">L%02d</string>
+    <string name="label_confidence_tag" formatted="false">신뢰도 %d%%</string>
+
+    <string name="tab_cursive_lines">행 필사</string>
+    <string name="tab_census_grid">인구조사 열</string>
+    <string name="hint_edit_line">필사된 흘림체 행 편집…</string>
+    <string name="empty_lines_title">고정된 행이 없습니다</string>
+    <string name="empty_lines_body">고문서 스캔을 가져오거나 페이지 필사를 실행하여 행을 고정하세요.</string>
+    <string name="empty_census_title">분할된 인구조사 행이 없습니다</string>
+    <string name="empty_census_body">행 나누기를 사용하거나 인구조사 대장 행을 수동으로 추가하세요.</string>
+
+    <string name="census_col_line">행</string>
+    <string name="census_col_name">성 &amp; 이름</string>
+    <string name="census_col_age">나이</string>
+    <string name="census_col_birthplace">출생지</string>
+    <string name="census_col_occupation">직업</string>
+    <string name="census_divider_nudge_left">열 구분선을 왼쪽으로 이동</string>
+    <string name="census_divider_nudge_right">열 구분선을 오른쪽으로 이동</string>
+
+    <string name="index_title">기록 성씨 &amp; 장소 색인</string>
+    <string name="index_search_hint">성씨, 날짜, 교구 검색…</string>
+    <string name="index_filter_all">전체</string>
+    <string name="index_filter_surname">성씨</string>
+    <string name="index_filter_date">날짜</string>
+    <string name="index_filter_place">장소</string>
+    <string name="index_scope_free">활성 문서 색인 · 교차 문서 아카이브는 Pro로 업그레이드</string>
+    <string name="index_scope_pro">교차 문서 Pro 아카이브 활성화됨</string>
+    <string name="index_empty">일치하는 성씨, 날짜 또는 장소를 찾을 수 없습니다.</string>
+
+    <string name="export_sheet_title">기록 출력 내보내기</string>
+    <string name="export_markdown_title">Markdown 필사본 (.md)</string>
+    <string name="export_markdown_sub">무료 · 행 고정 본문 및 인구조사 표</string>
+    <string name="export_csv_title">정제된 인구조사 CSV (.csv)</string>
+    <string name="export_csv_sub">무료 · 수식 안전 스프레드시트 내보내기</string>
+    <string name="export_pdf_title">나란히 보기 PDF 문서 (.pdf)</string>
+    <string name="export_pdf_sub">Pro · 행 고정 필사본 옆의 원본 판화</string>
+    <string name="export_zip_title">연구 번들 (.zip)</string>
+    <string name="export_zip_sub">Pro · 보정된 PNG, Markdown, CSV 및 PDF 문서</string>
+    <string name="export_last_ready">공유 준비 완료: %1$s</string>
+    <string name="action_share_artifact">파일 공유</string>
+
+    <string name="paywall_title">QuillIndex Pro</string>
+    <string name="paywall_subtitle">Gemini 2.5 Flash 고문서 해독, 나란히 보기 PDF 문서, 교차 문서 성씨 색인 및 멀티 디바이스 클라우드 백업을 잠금 해제하세요.</string>
+    <string name="plan_monthly_title">월간 패스</string>
+    <string name="plan_yearly_title">연간 아카이브</string>
+    <string name="plan_yearly_badge">최고의 가치</string>
+    <string name="plan_lifetime_title">평생 소장</string>
+    <string name="plan_subscribe_cta">플랜 선택</string>
+
+    <string name="settings_title">대장 &amp; 아카이브 설정</string>
+    <string name="settings_pro_section">상업적 권리 &amp; 결제</string>
+    <string name="settings_debug_pro_label">디버그 / QA Pro 미리보기</string>
+    <string name="settings_debug_pro_sub">오프라인 확인을 위해 로컬에서 Pro 기능 토글</string>
+    <string name="settings_cloud_section">멀티 디바이스 족보 동기화</string>
+    <string name="settings_cloud_signed_out">선택 사항인 Google 로그인을 통해 문서와 성씨 색인을 개인 클라우드 대장에 동기화합니다.</string>
+    <string name="settings_cloud_signed_in">%1$s(으)로 로그인됨</string>
+    <string name="settings_sign_in_google">Google로 로그인</string>
+    <string name="settings_sign_out">로그아웃</string>
+    <string name="settings_sync_now">지금 아카이브 동기화</string>
+    <string name="settings_appearance_section">모양 &amp; 접근성</string>
+    <string name="settings_theme_system">시스템</string>
+    <string name="settings_theme_light">양피지 라이트</string>
+    <string name="settings_theme_dark">월넛 다크</string>
+    <string name="settings_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="settings_dynamic_color_sub">시스템 배경화면 톤을 대장 표면에 조화시키기</string>
+    <string name="settings_privacy_policy">개인정보 처리방침</string>
+    <string name="settings_privacy_url" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#quill-index</string>
+
+    <string name="glossary_title">역사적 고문서 약어</string>
+    <string name="glossary_subtitle">편지와 인구조사 대장에서 발견되는 18~20세기 서기 속기를 해독합니다.</string>
+
+    <string name="widget_title">QuillIndex 폴리오</string>
+    <string name="widget_surnames_count">%1$d개의 색인된 항목</string>
+    <string name="widget_open_workbench">작업대 열기</string>
+
+    <string name="shortcut_import_short">스캔 가져오기</string>
+    <string name="shortcut_import_long">기록 스캔 가져오기</string>
+    <string name="shortcut_index_short">성씨 색인</string>
+    <string name="shortcut_index_long">성씨 색인 검색</string>
+
+    <string name="cd_plate_canvas">대화형 기록 원고 플레이트 및 분할 비교기</string>
+    <string name="cd_document_selector">기록 원고 폴리오 선택</string>
+</resources>

@@ -1,0 +1,1 @@
+Publication initiale de QuillIndex avec prise en charge de la langue française pour la paléographie et les recensements.

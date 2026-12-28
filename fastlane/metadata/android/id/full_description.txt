@@ -1,0 +1,15 @@
+QuillIndex mengubah surat tulisan sambung abad ke-19 yang pudar, kartu pos antik, dan buku besar sensus multibaris menjadi catatan silsilah yang terstruktur dan dapat dicari.
+
+Alasan para ahli silsilah dan arsiparis memilih QuillIndex:
+• Kanvas Penghilang Noda & Tembus Tinta Langsung: Kontras adaptif CLAHE di perangkat dan isolasi saluran gal besi menjernihkan tulisan tangan yang samar dan mengurangi tembus tinta sisi belakang sebelum Anda membaca atau mentranskripsi.
+• Meja Kerja Gulir Terpisah Tersinkronisasi: Bandingkan pemindaian asli di sebelah pelat yang ditingkatkan dengan tirai yang dapat digeser, ketuk kotak batas baris mana pun untuk langsung melompat ke baris transkrip tersebut, dan edit baris per baris.
+• Pengiris Kisi Kolom Sensus Terpandu: Bagikan halaman sensus lebar ke dalam kolom bersih (Baris, Nama Keluarga & Depan, Usia, Tempat Lahir, Pekerjaan) dan ekspor CSV atau Markdown yang aman formula tanpa dinding pendaftaran.
+• Indeks Nama Keluarga, Tanggal & Tempat Lokal Instan: Cari di seluruh nama, tanggal, dan paroki di dalam folio aktif Anda, serta konsultasikan Glosarium Singkatan Historis bawaan (do., Xber, inst., ult., aet., viz.).
+• Pemilih Foto Tanpa Izin & Target Bagikan: Impor pindaian langsung dari galeri Anda atau bagikan gambar apa pun ke QuillIndex. Termasuk widget folio layar beranda Jetpack Glance.
+
+QuillIndex Pro (Peningkatan Opsional):
+• Mesin Paleografi Gemini 2.5 Flash: Transkripsi AI multimodal yang disesuaikan untuk tulisan tangan historis, mengembalikan baris bertanda keyakinan dan kolom sensus terstruktur.
+• Dossier PDF Berdampingan & Bundel Riset ZIP: Ekspor PDF arsip yang memasangkan pelat yang ditingkatkan di sebelah transkrip tertaut baris, atau bagikan bundel ZIP lengkap.
+• Indeks Nama Keluarga Lintas Dokumen & Sinkronisasi Lintas Perangkat: Cari nama keluarga di seluruh arsip Anda dan cadangkan dengan aman menggunakan masuk Google opsional.
+
+Alat inti berkemampuan offline 100%, tanpa iklan, dan tanpa login paksa.

@@ -1,0 +1,1 @@
+Soluk arşiv mürekkebini iyileştir ve nüfus sütunlarını dizinle.

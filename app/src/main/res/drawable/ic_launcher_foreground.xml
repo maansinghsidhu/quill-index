@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Archival Nib & Folio Crest -->
+    <path
+        android:fillColor="#881337"
+        android:pathData="M58,24 L76,34 L63,68 L47,76 L44,73 L51,57 Z" />
+    <path
+        android:fillColor="#F7F3E9"
+        android:pathData="M58,44 a4,4 0 1,0 0,8 a4,4 0 1,0 0,-8 Z" />
+    <path
+        android:fillColor="#881337"
+        android:pathData="M44,73 L56,50 L58,52 L47,76 Z" />
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M34,79 L74,79 L74,83 L34,83 Z" />
+</vector>

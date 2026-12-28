@@ -1,0 +1,15 @@
+QuillIndex verwandelt verblasste Kursive des 19. Jahrhunderts, alte Postkarten und mehrspaltige Zensusregister in strukturierte, durchsuchbare genealogische Datensätze.
+
+Warum Genealogen und Archivare QuillIndex wählen:
+• Interaktive Kontrast- & Fleckenentfernung: Adaptive CLAHE-Kompensation und Eisengallustinken-Isolierung klären schwache Handschriften und reduzieren das Durchschlagen von der Rückseite.
+• Synchronisierte Split-Scroll-Werkbank: Vergleichen Sie den Originalscan neben der verbesserten Platte mit einem verschiebbaren Vorhang, tippen Sie auf ein beliebiges Zeilenfeld und bearbeiten Sie direkt.
+• Geführter Zensusspalten-Rasterteiler: Teilen Sie breite Zensusseiten in saubere Spalten (Zeile, Nachname & Vorname, Alter, Geburtsort, Beruf) auf und exportieren Sie formelsichere CSVs oder Markdown ohne Login-Zwang.
+• Lokaler Sofortindex für Namen, Daten & Orte: Durchsuchen Sie Namen, Daten und Pfarreien in Ihrem aktiven Folio und nutzen Sie das integrierte Glossar historischer Abkürzungen.
+• Berechtigungsfreier Fotorahmen & Share Target: Importieren Sie Scans direkt aus Ihrer Galerie oder teilen Sie Bilder. Inklusive Glance-Home-Screen-Widget.
+
+QuillIndex Pro (Optionales Upgrade):
+• Gemini 2.5 Flash Paläographie-Engine: Multimodale KI für historische Handschriften mit konfidenzmarkierten Zeilen und strukturierten Zensusspalten.
+• Nebeneinander-PDF-Dossier & ZIP-Forschungspaket: Exportieren Sie ein archivarisches PDF oder ein vollständiges ZIP-Paket.
+• Dokumentübergreifender Namensindex & Cloud-Synchronisierung mit optionaler Google-Anmeldung.
+
+100 % offline fähige Kernfunktionen, keine Werbung und kein erzwungener Login.

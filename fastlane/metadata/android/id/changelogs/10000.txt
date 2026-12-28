@@ -1,0 +1,5 @@
+Rilis awal 1.0.0 QuillIndex:
+- Buku kerja kontras tembus tinta arsip CLAHE di perangkat dan penghilang noda
+- Editor transkrip tulisan sambung bertaut baris dan pengiris kisi kolom sensus
+- Indeks nama keluarga, tanggal, dan tempat lokal dengan glosarium singkatan historis
+- Ekspor Markdown dan CSV tersanitasi ditambah paleografi opsional Pro Gemini 2.5 Flash, dossier PDF, dan sinkronisasi cloud

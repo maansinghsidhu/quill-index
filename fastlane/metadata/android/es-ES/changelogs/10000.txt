@@ -1,0 +1,1 @@
+Lanzamiento inicial de QuillIndex con soporte multilingüe en español para transcripción paleográfica y censos.

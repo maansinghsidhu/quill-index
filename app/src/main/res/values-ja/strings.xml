@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuillIndex</string>
+    <string name="nav_workbench">ワークベンチ</string>
+    <string name="nav_index">索引</string>
+    <string name="nav_settings">設定</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">Proにアップグレード</string>
+
+    <string name="action_import_scan">スキャンをインポート</string>
+    <string name="action_capture_scan">カメラ</string>
+    <string name="action_ai_transcribe">ページを文字起こし</string>
+    <string name="action_ai_transcribing">インクを解析中…</string>
+    <string name="action_export_dossier">エクスポート</string>
+    <string name="action_toggle_crop">フレームをトリミング</string>
+    <string name="action_toggle_grid">国勢調査グリッド</string>
+    <string name="action_slice_columns">行をグリッドに分割</string>
+    <string name="action_add_census_row">行を追加</string>
+    <string name="action_restore_purchases">購入を復元</string>
+    <string name="action_open_paywall">Proプランを表示</string>
+    <string name="action_glossary">歴史的用語集</string>
+    <string name="action_reset_samples">サンプル資料を復元</string>
+    <string name="action_close">閉じる</string>
+
+    <string name="preset_iron_gall">没食子インク</string>
+    <string name="preset_faded_pencil">薄い鉛筆</string>
+    <string name="preset_bleed_through">裏写りの抑制</string>
+    <string name="preset_census_ledger">国勢調査台帳</string>
+
+    <string name="label_split_original">オリジナル</string>
+    <string name="label_split_enhanced">拡張版</string>
+    <string name="label_contrast_slider">インク滲みコントラスト</string>
+    <string name="label_stain_slider">シミ除去</string>
+    <string name="label_bleed_slider">裏写り抑制</string>
+    <string name="label_percent_value" formatted="false">%d%%</string>
+    <string name="label_line_badge">L%02d</string>
+    <string name="label_confidence_tag" formatted="false">確度 %d%%</string>
+
+    <string name="tab_cursive_lines">行の文字起こし</string>
+    <string name="tab_census_grid">国勢調査列</string>
+    <string name="hint_edit_line">文字起こしされた草書行を編集…</string>
+    <string name="empty_lines_title">アンカーされた行はありません</string>
+    <string name="empty_lines_body">原稿のスキャンをインポートするか、文字起こしを実行して行をアンカーしてください。</string>
+    <string name="empty_census_title">分割された国勢調査行はありません</string>
+    <string name="empty_census_body">行の分割を使用するか、手動で国勢調査台帳の行を追加してください。</string>
+
+    <string name="census_col_line">行</string>
+    <string name="census_col_name">姓 &amp; 名</string>
+    <string name="census_col_age">年齢</string>
+    <string name="census_col_birthplace">出生地</string>
+    <string name="census_col_occupation">職業</string>
+    <string name="census_divider_nudge_left">列区切りを左に移動</string>
+    <string name="census_divider_nudge_right">列区切りを右に移動</string>
+
+    <string name="index_title">アーカイブの姓 &amp; 場所索引</string>
+    <string name="index_search_hint">姓、日付、教区を検索…</string>
+    <string name="index_filter_all">すべて</string>
+    <string name="index_filter_surname">姓</string>
+    <string name="index_filter_date">日付</string>
+    <string name="index_filter_place">場所</string>
+    <string name="index_scope_free">アクティブな文書の索引 · クロス文書アーカイブはProにアップグレード</string>
+    <string name="index_scope_pro">クロス文書Proアーカイブが有効です</string>
+    <string name="index_empty">一致する姓、日付、場所が見つかりませんでした。</string>
+
+    <string name="export_sheet_title">アーカイブ出力をエクスポート</string>
+    <string name="export_markdown_title">Markdown文字起こし (.md)</string>
+    <string name="export_markdown_sub">無料 · 行アンカー付き散文と国勢調査表</string>
+    <string name="export_csv_title">サニタイズされた国勢調査CSV (.csv)</string>
+    <string name="export_csv_sub">無料 · 数式安全なスプレッドシートのエクスポート</string>
+    <string name="export_pdf_title">見開きPDF資料 (.pdf)</string>
+    <string name="export_pdf_sub">Pro · 行アンカー付き文字起こしと並置されたオリジナルプレート</string>
+    <string name="export_zip_title">リサーチバンドル (.zip)</string>
+    <string name="export_zip_sub">Pro · 拡張PNG、Markdown、CSV、PDF資料</string>
+    <string name="export_last_ready">共有準備完了: %1$s</string>
+    <string name="action_share_artifact">ファイルを共有</string>
+
+    <string name="paywall_title">QuillIndex Pro</string>
+    <string name="paywall_subtitle">Gemini 2.5 Flash古文書解読、見開きPDF資料、クロス文書の姓索引、マルチデバイスのクラウドバックアップをアンロックします。</string>
+    <string name="plan_monthly_title">月額パス</string>
+    <string name="plan_yearly_title">年間アーカイブ</string>
+    <string name="plan_yearly_badge">一番お得</string>
+    <string name="plan_lifetime_title">買い切り版</string>
+    <string name="plan_subscribe_cta">プランを選択</string>
+
+    <string name="settings_title">台帳 &amp; アーカイブ設定</string>
+    <string name="settings_pro_section">商用ライセンス &amp; 請求</string>
+    <string name="settings_debug_pro_label">デバッグ / QA Proプレビュー</string>
+    <string name="settings_debug_pro_sub">オフライン検証用にPro機能をローカルで有効化</string>
+    <string name="settings_cloud_section">マルチデバイス家系図同期</string>
+    <string name="settings_cloud_signed_out">任意のGoogleログインで、文書と姓の索引をプライベートクラウド台帳に同期します。</string>
+    <string name="settings_cloud_signed_in">%1$sとしてサインイン中</string>
+    <string name="settings_sign_in_google">Googleでサインイン</string>
+    <string name="settings_sign_out">サインアウト</string>
+    <string name="settings_sync_now">今すぐアーカイブを同期</string>
+    <string name="settings_appearance_section">外観 &amp; アクセシビリティ</string>
+    <string name="settings_theme_system">システム</string>
+    <string name="settings_theme_light">羊皮紙ライト</string>
+    <string name="settings_theme_dark">ウォールナットダーク</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_sub">システムの壁紙の色合いを台帳のサーフェスに調和させる</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_privacy_url" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#quill-index</string>
+
+    <string name="glossary_title">歴史的古文書の略語</string>
+    <string name="glossary_subtitle">手紙や国勢調査台帳に見られる18〜20世紀の書記の速記を解読します。</string>
+
+    <string name="widget_title">QuillIndex フォリオ</string>
+    <string name="widget_surnames_count">%1$d件の索引付きエントリ</string>
+    <string name="widget_open_workbench">ワークベンチを開く</string>
+
+    <string name="shortcut_import_short">スキャンをインポート</string>
+    <string name="shortcut_import_long">アーカイブスキャンをインポート</string>
+    <string name="shortcut_index_short">姓の索引</string>
+    <string name="shortcut_index_long">姓の索引を検索</string>
+
+    <string name="cd_plate_canvas">インタラクティブなアーカイブ手稿プレートと分割コンパレーター</string>
+    <string name="cd_document_selector">アーカイブ手稿フォリオを選択</string>
+</resources>

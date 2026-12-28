@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuillIndex</string>
+    <string name="nav_workbench">कार्यपुस्तिका</string>
+    <string name="nav_index">सूची</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="badge_pro_active">प्रो</string>
+    <string name="badge_upgrade_pro">प्रो लें</string>
+
+    <string name="action_import_scan">स्कैन आयात करें</string>
+    <string name="action_capture_scan">कैमरा</string>
+    <string name="action_ai_transcribe">प्लेट लिप्यंतरण करें</string>
+    <string name="action_ai_transcribing">स्याही डिकोड हो रही है…</string>
+    <string name="action_export_dossier">निर्यात करें</string>
+    <string name="action_toggle_crop">क्रॉप फ़्रेम</string>
+    <string name="action_toggle_grid">जनगणना ग्रिड</string>
+    <string name="action_slice_columns">लाइनों को ग्रिड में काटें</string>
+    <string name="action_add_census_row">पंक्ति जोड़ें</string>
+    <string name="action_restore_purchases">खरीद पुनर्स्थापित करें</string>
+    <string name="action_open_paywall">प्रो योजनाएं देखें</string>
+    <string name="action_glossary">ऐतिहासिक शब्दावली</string>
+    <string name="action_reset_samples">नमूना फोलियो पुनर्स्थापित करें</string>
+    <string name="action_close">बंद करें</string>
+
+    <string name="preset_iron_gall">आयरन-गॉल</string>
+    <string name="preset_faded_pencil">धुंधली पेंसिल</string>
+    <string name="preset_bleed_through">आर-पार दिखाई देना</string>
+    <string name="preset_census_ledger">जनगणना बही</string>
+
+    <string name="label_split_original">मूल</string>
+    <string name="label_split_enhanced">सुधारे गए</string>
+    <string name="label_contrast_slider">स्याही-फैलाव कंट्रास्ट</string>
+    <string name="label_stain_slider">दाग हटाना</string>
+    <string name="label_bleed_slider">फैलाव दमन</string>
+    <string name="label_percent_value" formatted="false">%d%%</string>
+    <string name="label_line_badge">L%02d</string>
+    <string name="label_confidence_tag" formatted="false">%d%% विश्वास</string>
+
+    <string name="tab_cursive_lines">लाइन लिप्यंतरण</string>
+    <string name="tab_census_grid">जनगणना कॉलम</string>
+    <string name="hint_edit_line">लिप्यंतरित कर्सिव लाइन संपादित करें…</string>
+    <string name="empty_lines_title">अभी तक कोई लाइन एंकर नहीं की गई</string>
+    <string name="empty_lines_body">लाइनें एंकर करने के लिए पांडुलिपि स्कैन आयात करें या प्लेट लिप्यंतरण चलाएं।</string>
+    <string name="empty_census_title">कोई जनगणना पंक्ति नहीं काटी गई</string>
+    <string name="empty_census_body">लाइनों को ग्रिड में काटें का उपयोग करें या मैनुअल जनगणना लेजर पंक्ति जोड़ें।</string>
+
+    <string name="census_col_line">लाइन</string>
+    <string name="census_col_name">उपनाम और नाम</string>
+    <string name="census_col_age">आयु</string>
+    <string name="census_col_birthplace">जन्मस्थान</string>
+    <string name="census_col_occupation">व्यवसाय</string>
+    <string name="census_divider_nudge_left">कॉलम डिवाइडर बाएं खिसकाएं</string>
+    <string name="census_divider_nudge_right">कॉलम डिवाइडर दाएं खिसकाएं</string>
+
+    <string name="index_title">अभिलेखागार उपनाम और स्थान सूचकांक</string>
+    <string name="index_search_hint">उपनाम, तिथियां या पल्ली खोजें…</string>
+    <string name="index_filter_all">सभी</string>
+    <string name="index_filter_surname">उपनाम</string>
+    <string name="index_filter_date">तिथियां</string>
+    <string name="index_filter_place">स्थान</string>
+    <string name="index_scope_free">सक्रिय दस्तावेज़ सूचकांक · क्रॉस-डॉक्यूमेंट संग्रह के लिए प्रो में अपग्रेड करें</string>
+    <string name="index_scope_pro">क्रॉस-डॉक्यूमेंट प्रो संग्रह सक्रिय</string>
+    <string name="index_empty">कोई मेल खाने वाले उपनाम, तिथियां या स्थान नहीं मिले।</string>
+
+    <string name="export_sheet_title">अभिलेखागार आउटपुट निर्यात करें</string>
+    <string name="export_markdown_title">मार्कडाउन लिप्यंतरण (.md)</string>
+    <string name="export_markdown_sub">मुफ्त · लाइन-एंकर गद्य और जनगणना तालिका</string>
+    <string name="export_csv_title">सैनिटाइज्ड जनगणना CSV (.csv)</string>
+    <string name="export_csv_sub">मुफ्त · फॉर्मूला-सुरक्षित स्प्रेडशीट निर्यात</string>
+    <string name="export_pdf_title">साइड-बाय-साइड पीडीएफ डोजियर (.pdf)</string>
+    <string name="export_pdf_sub">प्रो · लाइन-एंकर लिप्यंतरण के बगल में मूल प्लेट</string>
+    <string name="export_zip_title">शोध बंडल (.zip)</string>
+    <string name="export_zip_sub">प्रो · उन्नत PNG, मार्कडाउन, CSV, और पीडीएफ डोजियर</string>
+    <string name="export_last_ready">साझा करने के लिए तैयार: %1$s</string>
+    <string name="action_share_artifact">फ़ाइल साझा करें</string>
+
+    <string name="paywall_title">QuillIndex प्रो</string>
+    <string name="paywall_subtitle">जेमिनी 2.5 फ्लैश पेलोग्राफी, साइड-बाय-साइड पीडीएफ डोजियर, क्रॉस-डॉक्यूमेंट उपनाम अनुक्रमण, और मल्टी-डिफ़ाइस क्लाउड बैकअप अनलॉक करें।</string>
+    <string name="plan_monthly_title">मासिक पास</string>
+    <string name="plan_yearly_title">वार्षिक संग्रह</string>
+    <string name="plan_yearly_badge">सर्वोत्तम मूल्य</string>
+    <string name="plan_lifetime_title">आजीवन अनलॉक</string>
+    <string name="plan_subscribe_cta">योजना चुनें</string>
+
+    <string name="settings_title">लेजर और अभिलेखागार सेटिंग्स</string>
+    <string name="settings_pro_section">वाणिज्यिक अधिकार और बिलिंग</string>
+    <string name="settings_debug_pro_label">डिबग / QA प्रो पूर्वावलोकन</string>
+    <string name="settings_debug_pro_sub">ऑफ़लाइन सत्यापन के लिए प्रो सुविधाओं को स्थानीय रूप से टॉगल करें</string>
+    <string name="settings_cloud_section">मल्टी-डिफ़ाइस वंशावली सिंक</string>
+    <string name="settings_cloud_signed_out">वैकल्पिक Google साइन-इन दस्तावेज़ों और उपनाम सूचकांकों को आपके निजी क्लाउड लेज़र से सिंक करता है।</string>
+    <string name="settings_cloud_signed_in">%1$s के रूप में साइन इन हैं</string>
+    <string name="settings_sign_in_google">Google से साइन इन करें</string>
+    <string name="settings_sign_out">साइन आउट</string>
+    <string name="settings_sync_now">संग्रह अब सिंक करें</string>
+    <string name="settings_appearance_section">रूप और पहुंच</string>
+    <string name="settings_theme_system">सिस्टम</string>
+    <string name="settings_theme_light">वेलम लाइट</string>
+    <string name="settings_theme_dark">अखरोट डार्क</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_dynamic_color_sub">लेज़र सतहों के साथ सिस्टम वॉलपेपर टोन का मिश्रण करें</string>
+    <string name="settings_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_privacy_url" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#quill-index</string>
+
+    <string name="glossary_title">ऐतिहासिक पेलोग्राफी संक्षिप्त नाम</string>
+    <string name="glossary_subtitle">पत्रों और जनगणना लेजर में पाए जाने वाले 18वीं-20वीं सदी के क्लर्क शॉर्टहैंड को डिकोड करें।</string>
+
+    <string name="widget_title">QuillIndex फोलियो</string>
+    <string name="widget_surnames_count">%1$d अनुक्रमित प्रविष्टियाँ</string>
+    <string name="widget_open_workbench">कार्यपुस्तिका खोलें</string>
+
+    <string name="shortcut_import_short">स्कैन आयात करें</string>
+    <string name="shortcut_import_long">अभिलेखागार स्कैन आयात करें</string>
+    <string name="shortcut_index_short">उपनाम सूचकांक</string>
+    <string name="shortcut_index_long">उपनाम सूचकांक खोजें</string>
+
+    <string name="cd_plate_canvas">इंटरेक्टिव अभिलेखागार पांडुलिपि प्लेट और स्प्लिट तुलनित्र</string>
+    <string name="cd_document_selector">अभिलेखागार पांडुलिपि फोलियो चुनें</string>
+</resources>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuillIndex</string>
+    <string name="nav_workbench">Werkbank</string>
+    <string name="nav_index">Index</string>
+    <string name="nav_settings">Einstellungen</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">Pro holen</string>
+
+    <string name="action_import_scan">Scan importieren</string>
+    <string name="action_capture_scan">Kamera</string>
+    <string name="action_ai_transcribe">Platte transkribieren</string>
+    <string name="action_ai_transcribing">Tinte wird entschlüsselt…</string>
+    <string name="action_export_dossier">Exportieren</string>
+    <string name="action_toggle_crop">Rahmen zuschneiden</string>
+    <string name="action_toggle_grid">Zensus-Raster</string>
+    <string name="action_slice_columns">Zeilen ins Raster einteilen</string>
+    <string name="action_add_census_row">Zeile hinzufügen</string>
+    <string name="action_restore_purchases">Käufe wiederherstellen</string>
+    <string name="action_open_paywall">Pro-Pläne anzeigen</string>
+    <string name="action_glossary">Historisches Glossar</string>
+    <string name="action_reset_samples">Beispiel-Folios wiederherstellen</string>
+    <string name="action_close">Schließen</string>
+
+    <string name="preset_iron_gall">Eisengallustinte</string>
+    <string name="preset_faded_pencil">Verblasster Bleistift</string>
+    <string name="preset_bleed_through">Durchschlagen</string>
+    <string name="preset_census_ledger">Zensus-Register</string>
+
+    <string name="label_split_original">ORIGINAL</string>
+    <string name="label_split_enhanced">VERBESSERT</string>
+    <string name="label_contrast_slider">Tintenkontrast</string>
+    <string name="label_stain_slider">Fleckenentfernung</string>
+    <string name="label_bleed_slider">Durchschlag-Unterdrückung</string>
+    <string name="label_percent_value" formatted="false">%d%%</string>
+    <string name="label_line_badge">L%02d</string>
+    <string name="label_confidence_tag" formatted="false">%d%% Konf.</string>
+
+    <string name="tab_cursive_lines">Zeilentranskript</string>
+    <string name="tab_census_grid">Zensusspalten</string>
+    <string name="hint_edit_line">Transkribierte Schreibschriftzeile bearbeiten…</string>
+    <string name="empty_lines_title">Noch keine Zeilen verknüpft</string>
+    <string name="empty_lines_body">Importieren Sie einen Handschriftscan oder starten Sie die Transkription.</string>
+    <string name="empty_census_title">Keine Zensuszeilen geteilt</string>
+    <string name="empty_census_body">Nutzen Sie die Zeileneinteilung oder fügen Sie manuell eine Registerzeile hinzu.</string>
+
+    <string name="census_col_line">Zeile</string>
+    <string name="census_col_name">Nachname &amp; Vorname</string>
+    <string name="census_col_age">Alter</string>
+    <string name="census_col_birthplace">Geburtsort</string>
+    <string name="census_col_occupation">Beruf</string>
+    <string name="census_divider_nudge_left">Spaltentrenner nach links verschieben</string>
+    <string name="census_divider_nudge_right">Spaltentrenner nach rechts verschieben</string>
+
+    <string name="index_title">Archivarischer Familien- &amp; Ortsindex</string>
+    <string name="index_search_hint">Nachnamen, Daten oder Pfarreien suchen…</string>
+    <string name="index_filter_all">Alle</string>
+    <string name="index_filter_surname">Nachnamen</string>
+    <string name="index_filter_date">Daten</string>
+    <string name="index_filter_place">Orte</string>
+    <string name="index_scope_free">Aktiver Dokumentenindex · Upgrade auf Pro für dokumentübergreifendes Archiv</string>
+    <string name="index_scope_pro">Dokumentübergreifendes Pro-Archiv aktiv</string>
+    <string name="index_empty">Keine passenden Nachnamen, Daten oder Orte gefunden.</string>
+
+    <string name="export_sheet_title">Archivarische Ausgabe exportieren</string>
+    <string name="export_markdown_title">Markdown-Transkript (.md)</string>
+    <string name="export_markdown_sub">Kostenlos · Zeilenverknüpfte Prosa und Zensustabelle</string>
+    <string name="export_csv_title">Bereinigtes Zensus-CSV (.csv)</string>
+    <string name="export_csv_sub">Kostenlos · Formelsicherer Tabellenexport</string>
+    <string name="export_pdf_title">Nebeneinander-PDF-Dossier (.pdf)</string>
+    <string name="export_pdf_sub">Pro · Originalplatte neben zeilenverknüpftem Transkript</string>
+    <string name="export_zip_title">Forschungspaket (.zip)</string>
+    <string name="export_zip_sub">Pro · Verbessertes PNG, Markdown, CSV und PDF-Dossier</string>
+    <string name="export_last_ready">Bereit zum Teilen: %1$s</string>
+    <string name="action_share_artifact">Datei teilen</string>
+
+    <string name="paywall_title">QuillIndex Pro</string>
+    <string name="paywall_subtitle">Schalten Sie Gemini 2.5 Flash Paläographie, PDF-Dossiers, dokumentübergreifende Indexierung und Cloud-Backup frei.</string>
+    <string name="plan_monthly_title">Monatsabo</string>
+    <string name="plan_yearly_title">Jahresarchiv</string>
+    <string name="plan_yearly_badge">Bester Wert</string>
+    <string name="plan_lifetime_title">Lebenslanger Zugriff</string>
+    <string name="plan_subscribe_cta">Plan auswählen</string>
+
+    <string name="settings_title">Register- &amp; Archiveinstellungen</string>
+    <string name="settings_pro_section">Kommerzielle Lizenz &amp; Abrechnung</string>
+    <string name="settings_debug_pro_label">Debug / Pro-Vorschau</string>
+    <string name="settings_debug_pro_sub">Pro-Funktionen lokal für Offline-Tests umschalten</string>
+    <string name="settings_cloud_section">Geräteübergreifende Genealogie-Synchronisierung</string>
+    <string name="settings_cloud_signed_out">Die optionale Google-Anmeldung synchronisiert Dokumente mit Ihrer privaten Cloud.</string>
+    <string name="settings_cloud_signed_in">Angemeldet als %1$s</string>
+    <string name="settings_sign_in_google">Mit Google anmelden</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_sync_now">Archiv jetzt synchronisieren</string>
+    <string name="settings_appearance_section">Erscheinungsbild &amp; Barrierefreiheit</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Pergament Hell</string>
+    <string name="settings_theme_dark">Walnuss Dunkel</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="settings_dynamic_color_sub">Hintergrundfarben mit Registeroberflächen abstimmen</string>
+    <string name="settings_privacy_policy">Datenschutzrichtlinie</string>
+    <string name="glossary_title">Historische paläographische Abkürzungen</string>
+    <string name="glossary_subtitle">Entziffern Sie Schreiber-Kurzschriften des 18.–20. Jahrhunderts in Briefen und Zensuslisten.</string>
+
+    <string name="widget_title">QuillIndex Folio</string>
+    <string name="widget_surnames_count">%1$d indizierte Einträge</string>
+    <string name="widget_open_workbench">Werkbank öffnen</string>
+
+    <string name="shortcut_import_short">Scan importieren</string>
+    <string name="shortcut_import_long">Archivscan importieren</string>
+    <string name="shortcut_index_short">Namensindex</string>
+    <string name="shortcut_index_long">Namensindex durchsuchen</string>
+
+    <string name="cd_plate_canvas">Interaktive archivarische Handschriftenplatte und Split-Comparator</string>
+    <string name="cd_document_selector">Archivarischen Handschriftenfolio auswählen</string>
+</resources>

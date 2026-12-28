@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuillIndex</string>
+    <string name="nav_workbench">طاولة العمل</string>
+    <string name="nav_index">الفهرس</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="badge_pro_active">احترافي</string>
+    <string name="badge_upgrade_pro">الانتقال للإصدار الاحترافي</string>
+
+    <string name="action_import_scan">استيراد مسح ضوئي</string>
+    <string name="action_capture_scan">الكاميرا</string>
+    <string name="action_ai_transcribe">نسخ اللوحة</string>
+    <string name="action_ai_transcribing">جاري فك تشفير الحبر…</string>
+    <string name="action_export_dossier">تصدير</string>
+    <string name="action_toggle_crop">إطار الاقتصاص</string>
+    <string name="action_toggle_grid">شبكة التعداد</string>
+    <string name="action_slice_columns">تقسيم السطور إلى شبكة</string>
+    <string name="action_add_census_row">إضافة صف</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+    <string name="action_open_paywall">عرض الخطط الاحترافية</string>
+    <string name="action_glossary">المسرد التاريخي</string>
+    <string name="action_reset_samples">استعادة نماذج السجلات</string>
+    <string name="action_close">إغلاق</string>
+
+    <string name="preset_iron_gall">الحديد والغال</string>
+    <string name="preset_faded_pencil">قلم رصاص باهت</string>
+    <string name="preset_bleed_through">تسرب الحبر</string>
+    <string name="preset_census_ledger">سجل التعداد</string>
+
+    <string name="label_split_original">الأصلي</string>
+    <string name="label_split_enhanced">المحسن</string>
+    <string name="label_contrast_slider">تباين تسرب الحبر</string>
+    <string name="label_stain_slider">إزالة البقع</string>
+    <string name="label_bleed_slider">قمع تسرب الحبر</string>
+    <string name="label_percent_value" formatted="false">%d%%</string>
+    <string name="label_line_badge">L%02d</string>
+    <string name="label_confidence_tag" formatted="false">ثقة %d%%</string>
+
+    <string name="tab_cursive_lines">نسخ السطور</string>
+    <string name="tab_census_grid">أعمدة التعداد</string>
+    <string name="hint_edit_line">تعديل السطر المكتوب بخط اليد…</string>
+    <string name="empty_lines_title">لم يتم تثبيت أي سطور بعد</string>
+    <string name="empty_lines_body">قم باستيراد مسح ضوئي للمخطوطة أو تشغيل نسخ اللوحة لتثبيت السطور.</string>
+    <string name="empty_census_title">لم يتم تقسيم أي صفوف تعداد</string>
+    <string name="empty_census_body">استخدم تقسيم السطور إلى شبكة أو إضافة صف سجل تعداد يدوي.</string>
+
+    <string name="census_col_line">السطر</string>
+    <string name="census_col_name">اللقب والاسم الأول</string>
+    <string name="census_col_age">العمر</string>
+    <string name="census_col_birthplace">مكان الميلاد</string>
+    <string name="census_col_occupation">المهنة</string>
+    <string name="census_divider_nudge_left">تحريك فاصل الأعمدة لليسار</string>
+    <string name="census_divider_nudge_right">تحريك فاصل الأعمدة لليمين</string>
+
+    <string name="index_title">فهرس الألقاب والأماكن الأرشيفية</string>
+    <string name="index_search_hint">البحث عن الألقاب، التواريخ، أو الرعايا…</string>
+    <string name="index_filter_all">الكل</string>
+    <string name="index_filter_surname">الألقاب</string>
+    <string name="index_filter_date">التواريخ</string>
+    <string name="index_filter_place">الأماكن</string>
+    <string name="index_scope_free">فهرس المستند النشط · قم بالترقية إلى الإصدار الاحترافي للأرشيف عبر المستندات</string>
+    <string name="index_scope_pro">أرشيف الاحترافي عبر المستندات نشط</string>
+    <string name="index_empty">لم يتم العثور على ألقاب، تواريخ، أو أماكن مطابقة.</string>
+
+    <string name="export_sheet_title">تصدير المخرجات الأرشيفية</string>
+    <string name="export_markdown_title">نسخ Markdown (.md)</string>
+    <string name="export_markdown_sub">مجاني · نص نثري مثبت السطور وجدول التعداد</string>
+    <string name="export_csv_title">ملف CSV للتعداد المنقى (.csv)</string>
+    <string name="export_csv_sub">مجاني · تصدير جداول بيانات آمن للصيغ</string>
+    <string name="export_pdf_title">ملف PDF جنباً إلى جنب (.pdf)</string>
+    <string name="export_pdf_sub">احترافي · اللوحة الأصلية بجانب النسخ المثبت السطور</string>
+    <string name="export_zip_title">حزمة البحث (.zip)</string>
+    <string name="export_zip_sub">احترافي · صور PNG محسنة، Markdown، CSV، وملف PDF</string>
+    <string name="export_last_ready">جاهز للمشاركة: %1$s</string>
+    <string name="action_share_artifact">مشاركة الملف</string>
+
+    <string name="paywall_title">QuillIndex الاحترافي</string>
+    <string name="paywall_subtitle">افتح ميزات فحص الخطوط التاريخية Gemini 2.5 Flash، وملفات PDF جنباً إلى جنب، وفهرسة الألقاب عبر المستندات، والنسخ الاحتياطي السحابي عبر الأجهزة.</string>
+    <string name="plan_monthly_title">تصريح شهري</string>
+    <string name="plan_yearly_title">الأرشيف السنوي</string>
+    <string name="plan_yearly_badge">أفضل قيمة</string>
+    <string name="plan_lifetime_title">فتح مدى الحياة</string>
+    <string name="plan_subscribe_cta">اختر الخطة</string>
+
+    <string name="settings_title">إعدادات السجل والأرشيف</string>
+    <string name="settings_pro_section">الحقوق التجارية والفواتير</string>
+    <string name="settings_debug_pro_label">وضع تصحيح الأخطاء / معاينة QA الاحترافية</string>
+    <string name="settings_debug_pro_sub">تبديل الميزات الاحترافية محلياً للتحقق دون اتصال</string>
+    <string name="settings_cloud_section">مزامنة شجرة النسب عبر الأجهزة</string>
+    <string name="settings_cloud_signed_out">تسجيل الدخول الاختياري بـ Google يزامن المستندات وفهارس الألقاب مع سجل السحاب الخاص بك.</string>
+    <string name="settings_cloud_signed_in">تم تسجيل الدخول باسم %1$s</string>
+    <string name="settings_sign_in_google">تسجيل الدخول باستخدام Google</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_sync_now">مزامنة الأرشيف الآن</string>
+    <string name="settings_appearance_section">المظهر وإمكانية الوصول</string>
+    <string name="settings_theme_system">النظام</string>
+    <string name="settings_theme_light">رق مائي فاتح</string>
+    <string name="settings_theme_dark">جوز داكن</string>
+    <string name="settings_dynamic_color">الألوان الديناميكية Material You</string>
+    <string name="settings_dynamic_color_sub">دمج نغمات خلفية النظام مع أسطح السجلات</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_privacy_url" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#quill-index</string>
+
+    <string name="glossary_title">اختصارات قراءة الخطوط التاريخية</string>
+    <string name="glossary_subtitle">فك تشفير اختصارات الكحّالين للقرن الثامن عشر إلى العشرين الموجودة في الرسائل وسجلات التعداد.</string>
+
+    <string name="widget_title">سجل QuillIndex</string>
+    <string name="widget_surnames_count">%1$d مدخل مفهرس</string>
+    <string name="widget_open_workbench">فتح طاولة العمل</string>
+
+    <string name="shortcut_import_short">استيراد مسح</string>
+    <string name="shortcut_import_long">استيراد مسح أرشيفي</string>
+    <string name="shortcut_index_short">فهرس الألقاب</string>
+    <string name="shortcut_index_long">البحث في فهرس الألقاب</string>
+
+    <string name="cd_plate_canvas">لوحة مخطوطات أرشيفية تفاعلية وقارن مقسم</string>
+    <string name="cd_document_selector">اختر سجل المخطوطات الأرشيفية</string>
+</resources>

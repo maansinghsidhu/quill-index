@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuillIndex</string>
+    <string name="nav_workbench">Banco di lavoro</string>
+    <string name="nav_index">Indice</string>
+    <string name="nav_settings">Impostazioni</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">Passa a Pro</string>
+
+    <string name="action_import_scan">Importa scansione</string>
+    <string name="action_capture_scan">Fotocamera</string>
+    <string name="action_ai_transcribe">Trascrivi pagina</string>
+    <string name="action_ai_transcribing">Decodifica inchiostro…</string>
+    <string name="action_export_dossier">Esporta</string>
+    <string name="action_toggle_crop">Ritaglia fotogramma</string>
+    <string name="action_toggle_grid">Griglia censimento</string>
+    <string name="action_slice_columns">Taglia righe a griglia</string>
+    <string name="action_add_census_row">Aggiungi riga</string>
+    <string name="action_restore_purchases">Ripristina acquisti</string>
+    <string name="action_open_paywall">Visualizza piani Pro</string>
+    <string name="action_glossary">Glossario storico</string>
+    <string name="action_reset_samples">Ripristina fogli di esempio</string>
+    <string name="action_close">Chiudi</string>
+
+    <string name="preset_iron_gall">Ferrogallico</string>
+    <string name="preset_faded_pencil">Matita sbiadita</string>
+    <string name="preset_bleed_through">Trasparenza inchiostro</string>
+    <string name="preset_census_ledger">Registro censimento</string>
+
+    <string name="label_split_original">ORIGINALE</string>
+    <string name="label_split_enhanced">MIGLIORATO</string>
+    <string name="label_contrast_slider">Contrasto sbavatura inchiostro</string>
+    <string name="label_stain_slider">Rimozione macchie</string>
+    <string name="label_bleed_slider">Soppressione sbavature</string>
+    <string name="label_percent_value" formatted="false">%d%%</string>
+    <string name="label_line_badge">L%02d</string>
+    <string name="label_confidence_tag" formatted="false">%d%% fid.</string>
+
+    <string name="tab_cursive_lines">Trascrizione righe</string>
+    <string name="tab_census_grid">Colonne censimento</string>
+    <string name="hint_edit_line">Modifica riga corsiva trascritta…</string>
+    <string name="empty_lines_title">Nessuna riga ancorata</string>
+    <string name="empty_lines_body">Importa la scansione di un manoscritto o avvia la trascrizione per ancorare le righe.</string>
+    <string name="empty_census_title">Nessuna riga di censimento tagliata</string>
+    <string name="empty_census_body">Usa il taglio righe o aggiungi una riga manuale al registro censimento.</string>
+
+    <string name="census_col_line">Riga</string>
+    <string name="census_col_name">Cognome &amp; Nome</string>
+    <string name="census_col_age">Età</string>
+    <string name="census_col_birthplace">Luogo di nascita</string>
+    <string name="census_col_occupation">Professione</string>
+    <string name="census_divider_nudge_left">Sposta divisore a sinistra</string>
+    <string name="census_divider_nudge_right">Sposta divisore a destra</string>
+
+    <string name="index_title">Indice archivio cognomi &amp; luoghi</string>
+    <string name="index_search_hint">Cerca cognomi, date o parrocchie…</string>
+    <string name="index_filter_all">Tutti</string>
+    <string name="index_filter_surname">Cognomi</string>
+    <string name="index_filter_date">Date</string>
+    <string name="index_filter_place">Luoghi</string>
+    <string name="index_scope_free">Indice documento attivo · Passa a Pro per archivio multicomponente</string>
+    <string name="index_scope_pro">Archivio Pro multicomponente attivo</string>
+    <string name="index_empty">Nessun cognome, data o luogo corrispondente trovato.</string>
+
+    <string name="export_sheet_title">Esporta output archivio</string>
+    <string name="export_markdown_title">Trascrizione Markdown (.md)</string>
+    <string name="export_markdown_sub">Gratuito · Prosa ancorata a righe e tabella censimento</string>
+    <string name="export_csv_title">CSV censimento sanificato (.csv)</string>
+    <string name="export_csv_sub">Gratuito · Esportazione foglio di calcolo sicuro</string>
+    <string name="export_pdf_title">Dossier PDF affiancato (.pdf)</string>
+    <string name="export_pdf_sub">Pro · Tavola originale accanto alla trascrizione ancorata</string>
+    <string name="export_zip_title">Pacchetto di ricerca (.zip)</string>
+    <string name="export_zip_sub">Pro · PNG migliorato, Markdown, CSV e dossier PDF</string>
+    <string name="export_last_ready">Pronto da condividere: %1$s</string>
+    <string name="action_share_artifact">Condividi file</string>
+
+    <string name="paywall_title">QuillIndex Pro</string>
+    <string name="paywall_subtitle">Sblocca la paleografia Gemini 2.5 Flash, i dossier PDF affiancati, l\'indicizzazione incrociata dei cognomi e il backup cloud multi-dispositivo.</string>
+    <string name="plan_monthly_title">Abbonamento mensile</string>
+    <string name="plan_yearly_title">Archivio annuale</string>
+    <string name="plan_yearly_badge">Miglior valore</string>
+    <string name="plan_lifetime_title">Sblocco a vita</string>
+    <string name="plan_subscribe_cta">Seleziona piano</string>
+
+    <string name="settings_title">Impostazioni registro &amp; archivio</string>
+    <string name="settings_pro_section">Diritti commerciali &amp; fatturazione</string>
+    <string name="settings_debug_pro_label">Debug / Anteprima Pro QA</string>
+    <string name="settings_debug_pro_sub">Attiva le funzioni Pro localmente per la verifica offline</string>
+    <string name="settings_cloud_section">Sincronizzazione genealogica multi-dispositivo</string>
+    <string name="settings_cloud_signed_out">L\'accesso Google opzionale sincronizza documenti e indici dei cognomi nel tuo registro cloud privato.</string>
+    <string name="settings_cloud_signed_in">Accesso effettuato come %1$s</string>
+    <string name="settings_sign_in_google">Accedi con Google</string>
+    <string name="settings_sign_out">Disconnetti</string>
+    <string name="settings_sync_now">Sincronizza archivio ora</string>
+    <string name="settings_appearance_section">Aspetto &amp; accessibilità</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Pergamena chiara</string>
+    <string name="settings_theme_dark">Noce scuro</string>
+    <string name="settings_dynamic_color">Colore dinamico Material You</string>
+    <string name="settings_dynamic_color_sub">Unisci i toni dello sfondo di sistema con le superfici del registro</string>
+    <string name="settings_privacy_policy">Informativa sulla privacy</string>
+    <string name="settings_privacy_url" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#quill-index</string>
+
+    <string name="glossary_title">Abbreviazioni paleografiche storiche</string>
+    <string name="glossary_subtitle">Decodifica le stenografie dei cancellieri dal XVIII al XX secolo presenti in lettere e registri di censimento.</string>
+
+    <string name="widget_title">Foglio QuillIndex</string>
+    <string name="widget_surnames_count">%1$d voci indicizzate</string>
+    <string name="widget_open_workbench">Apri banco di lavoro</string>
+
+    <string name="shortcut_import_short">Importa scansione</string>
+    <string name="shortcut_import_long">Importa scansione archivio</string>
+    <string name="shortcut_index_short">Indice cognomi</string>
+    <string name="shortcut_index_long">Cerca indice cognomi</string>
+
+    <string name="cd_plate_canvas">Tavola di manoscritto d\'archivio interattiva e comparatore diviso</string>
+    <string name="cd_document_selector">Seleziona foglio di manoscritto d\'archivio</string>
+</resources>

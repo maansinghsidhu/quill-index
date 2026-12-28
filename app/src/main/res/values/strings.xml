@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuillIndex</string>
+    <string name="nav_workbench">Workbench</string>
+    <string name="nav_index">Index</string>
+    <string name="nav_settings">Settings</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">Go Pro</string>
+
+    <string name="action_import_scan">Import Scan</string>
+    <string name="action_capture_scan">Camera</string>
+    <string name="action_ai_transcribe">Transcribe Plate</string>
+    <string name="action_ai_transcribing">Decoding Ink…</string>
+    <string name="action_export_dossier">Export</string>
+    <string name="action_toggle_crop">Crop Frame</string>
+    <string name="action_toggle_grid">Census Grid</string>
+    <string name="action_slice_columns">Slice Lines to Grid</string>
+    <string name="action_add_census_row">Add Row</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+    <string name="action_open_paywall">View Pro Plans</string>
+    <string name="action_glossary">Historical Glossary</string>
+    <string name="action_reset_samples">Restore Sample Folios</string>
+    <string name="action_close">Close</string>
+
+    <string name="preset_iron_gall">Iron-Gall</string>
+    <string name="preset_faded_pencil">Faded Pencil</string>
+    <string name="preset_bleed_through">Bleed-Through</string>
+    <string name="preset_census_ledger">Census Ledger</string>
+
+    <string name="label_split_original">ORIGINAL</string>
+    <string name="label_split_enhanced">ENHANCED</string>
+    <string name="label_contrast_slider">Ink-Bleed Contrast</string>
+    <string name="label_stain_slider">Stain Removal</string>
+    <string name="label_bleed_slider">Bleed Suppression</string>
+    <string name="label_percent_value" formatted="false">%d%%</string>
+    <string name="label_line_badge">L%02d</string>
+    <string name="label_confidence_tag" formatted="false">%d%% conf</string>
+
+    <string name="tab_cursive_lines">Line Transcript</string>
+    <string name="tab_census_grid">Census Columns</string>
+    <string name="hint_edit_line">Edit transcribed cursive line…</string>
+    <string name="empty_lines_title">No lines anchored yet</string>
+    <string name="empty_lines_body">Import a manuscript scan or run Transcribe Plate to anchor lines.</string>
+    <string name="empty_census_title">No census rows sliced</string>
+    <string name="empty_census_body">Use Slice Lines to Grid or add a manual census ledger row.</string>
+
+    <string name="census_col_line">Line</string>
+    <string name="census_col_name">Surname &amp; Given</string>
+    <string name="census_col_age">Age</string>
+    <string name="census_col_birthplace">Birthplace</string>
+    <string name="census_col_occupation">Occupation</string>
+    <string name="census_divider_nudge_left">Shift column divider left</string>
+    <string name="census_divider_nudge_right">Shift column divider right</string>
+
+    <string name="index_title">Archival Surname &amp; Place Index</string>
+    <string name="index_search_hint">Search surnames, dates, or parishes…</string>
+    <string name="index_filter_all">All</string>
+    <string name="index_filter_surname">Surnames</string>
+    <string name="index_filter_date">Dates</string>
+    <string name="index_filter_place">Places</string>
+    <string name="index_scope_free">Active document index · Upgrade to Pro for cross-document archive</string>
+    <string name="index_scope_pro">Cross-document Pro archive active</string>
+    <string name="index_empty">No matching surnames, dates, or places found.</string>
+
+    <string name="export_sheet_title">Export Archival Output</string>
+    <string name="export_markdown_title">Markdown Transcript (.md)</string>
+    <string name="export_markdown_sub">Free · Line-anchored prose and census table</string>
+    <string name="export_csv_title">Sanitized Census CSV (.csv)</string>
+    <string name="export_csv_sub">Free · Formula-safe spreadsheet export</string>
+    <string name="export_pdf_title">Side-by-Side PDF Dossier (.pdf)</string>
+    <string name="export_pdf_sub">Pro · Original plate beside line-anchored transcript</string>
+    <string name="export_zip_title">Research Bundle (.zip)</string>
+    <string name="export_zip_sub">Pro · Enhanced PNG, Markdown, CSV, and PDF dossier</string>
+    <string name="export_last_ready">Ready to share: %1$s</string>
+    <string name="action_share_artifact">Share File</string>
+
+    <string name="paywall_title">QuillIndex Pro</string>
+    <string name="paywall_subtitle">Unlock Gemini 2.5 Flash paleography, side-by-side PDF dossiers, cross-document surname indexing, and multi-device cloud backup.</string>
+    <string name="plan_monthly_title">Monthly Pass</string>
+    <string name="plan_yearly_title">Annual Archive</string>
+    <string name="plan_yearly_badge">Best Value</string>
+    <string name="plan_lifetime_title">Lifetime Unlock</string>
+    <string name="plan_subscribe_cta">Select Plan</string>
+
+    <string name="settings_title">Ledger &amp; Archive Settings</string>
+    <string name="settings_pro_section">Commercial Entitlement &amp; Billing</string>
+    <string name="settings_debug_pro_label">Debug / QA Pro Preview</string>
+    <string name="settings_debug_pro_sub">Toggle Pro features locally for offline verification</string>
+    <string name="settings_cloud_section">Multi-Device Genealogy Sync</string>
+    <string name="settings_cloud_signed_out">Optional Google sign-in syncs documents and surname indices to your private cloud ledger.</string>
+    <string name="settings_cloud_signed_in">Signed in as %1$s</string>
+    <string name="settings_sign_in_google">Sign In with Google</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_sync_now">Sync Archive Now</string>
+    <string name="settings_appearance_section">Appearance &amp; Accessibility</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Vellum Light</string>
+    <string name="settings_theme_dark">Walnut Dark</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_sub">Blend system wallpaper tones with ledger surfaces</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_privacy_url" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#quill-index</string>
+
+    <string name="glossary_title">Historical Paleography Abbreviations</string>
+    <string name="glossary_subtitle">Decode 18th–20th century clerk shorthand found in letters and census ledgers.</string>
+
+    <string name="widget_title">QuillIndex Folio</string>
+    <string name="widget_surnames_count">%1$d indexed entries</string>
+    <string name="widget_open_workbench">Open Workbench</string>
+
+    <string name="shortcut_import_short">Import Scan</string>
+    <string name="shortcut_import_long">Import Archival Scan</string>
+    <string name="shortcut_index_short">Surname Index</string>
+    <string name="shortcut_index_long">Search Surname Index</string>
+
+    <string name="cd_plate_canvas">Interactive archival manuscript plate and split comparator</string>
+    <string name="cd_document_selector">Select archival manuscript folio</string>
+</resources>

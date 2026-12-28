@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuillIndex</string>
+    <string name="nav_workbench">Çalışma Tezgahı</string>
+    <string name="nav_index">Dizin</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">Pro\'ya Geç</string>
+
+    <string name="action_import_scan">Tarama İçe Aktar</string>
+    <string name="action_capture_scan">Kamera</string>
+    <string name="action_ai_transcribe">Metni Çöz (Plaka)</string>
+    <string name="action_ai_transcribing">Mürekkep Çözülüyor…</string>
+    <string name="action_export_dossier">Dışa Aktar</string>
+    <string name="action_toggle_crop">Kırpma Çerçevesi</string>
+    <string name="action_toggle_grid">Nüfus Sayımı Izgarası</string>
+    <string name="action_slice_columns">Satırları Izgaraya Böl</string>
+    <string name="action_add_census_row">Satır Ekle</string>
+    <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="action_open_paywall">Pro Planları Gör</string>
+    <string name="action_glossary">Tarihi Sözlük</string>
+    <string name="action_reset_samples">Örnek Folyoları Geri Yükle</string>
+    <string name="action_close">Kapat</string>
+
+    <string name="preset_iron_gall">Demir-Galla</string>
+    <string name="preset_faded_pencil">Soluk Kurşun Kalem</string>
+    <string name="preset_bleed_through">Arka Sayfaya Sızma</string>
+    <string name="preset_census_ledger">Nüfus Sayım Defteri</string>
+
+    <string name="label_split_original">ORİJİNAL</string>
+    <string name="label_split_enhanced">GELİŞTİRİLMİŞ</string>
+    <string name="label_contrast_slider">Mürekkep Sızma Kontrastı</string>
+    <string name="label_stain_slider">Leke Temizleme</string>
+    <string name="label_bleed_slider">Sızma Bastırma</string>
+    <string name="label_percent_value" formatted="false">%d%%</string>
+    <string name="label_line_badge">L%02d</string>
+    <string name="label_confidence_tag" formatted="false">%%%d güven</string>
+
+    <string name="tab_cursive_lines">Satır Transkripti</string>
+    <string name="tab_census_grid">Nüfus Sayımı Sütunları</string>
+    <string name="hint_edit_line">Transkribe edilen el yazısı satırını düzenle…</string>
+    <string name="empty_lines_title">Henüz sabitlenmiş satır yok</string>
+    <string name="empty_lines_body">Satırları sabitlemek için bir el yazması taraması içe aktarın veya Plaka Transkripsiyonu çalıştırın.</string>
+    <string name="empty_census_title">Bölünmüş nüfus sayımı satırı yok</string>
+    <string name="empty_census_body">Satırları Izgaraya Böl özelliğini kullanın veya manuel nüfus sayım defteri satırı ekleyin.</string>
+
+    <string name="census_col_line">Satır</string>
+    <string name="census_col_name">Soyadı &amp; Adı</string>
+    <string name="census_col_age">Yaş</string>
+    <string name="census_col_birthplace">Doğum Yeri</string>
+    <string name="census_col_occupation">Meslek</string>
+    <string name="census_divider_nudge_left">Sütun ayracını sola kaydır</string>
+    <string name="census_divider_nudge_right">Sütun ayracını sağa kaydır</string>
+
+    <string name="index_title">Arşiv Soyadı &amp; Yer Dizini</string>
+    <string name="index_search_hint">Soyadlarını, tarihleri veya mahalleleri ara…</string>
+    <string name="index_filter_all">Tümü</string>
+    <string name="index_filter_surname">Soyadları</string>
+    <string name="index_filter_date">Tarihler</string>
+    <string name="index_filter_place">Yerler</string>
+    <string name="index_scope_free">Aktif belge dizini · Belgeler arası arşiv için Pro\'ya yükseltin</string>
+    <string name="index_scope_pro">Belgeler arası Pro arşiv aktif</string>
+    <string name="index_empty">Eşleşen soyadı, tarih veya yer bulunamadı.</string>
+
+    <string name="export_sheet_title">Arşiv Çıktısını Dışa Aktar</string>
+    <string name="export_markdown_title">Markdown Transkripti (.md)</string>
+    <string name="export_markdown_sub">Ücretsiz · Satır bağlantılı düz metin ve nüfus sayım tablosu</string>
+    <string name="export_csv_title">Temizlenmiş Nüfus Sayımı CSV\'si (.csv)</string>
+    <string name="export_csv_sub">Ücretsiz · Formül güvenli e-tablo dışa aktarımı</string>
+    <string name="export_pdf_title">Yan Yana PDF Dosyası (.pdf)</string>
+    <string name="export_pdf_sub">Pro · Satır bağlantılı transkriptin yanında orijinal plaka</string>
+    <string name="export_zip_title">Araştırma Paketi (.zip)</string>
+    <string name="export_zip_sub">Pro · Geliştirilmiş PNG, Markdown, CSV ve PDF dosyası</string>
+    <string name="export_last_ready">Paylaşmaya hazır: %1$s</string>
+    <string name="action_share_artifact">Dosyayı Paylaş</string>
+
+    <string name="paywall_title">QuillIndex Pro</string>
+    <string name="paywall_subtitle">Gemini 2.5 Flash paleografi, yan yana PDF dosyaları, belgeler arası soyadı dizinleme ve çok cihazlı bulut yedeğinin kilidini açın.</string>
+    <string name="plan_monthly_title">Aylık Geçiş</string>
+    <string name="plan_yearly_title">Yıllık Arşiv</string>
+    <string name="plan_yearly_badge">En İyi Değer</string>
+    <string name="plan_lifetime_title">Ömür Boyu Erişim</string>
+    <string name="plan_subscribe_cta">Planı Seç</string>
+
+    <string name="settings_title">Defter &amp; Arşiv Ayarları</string>
+    <string name="settings_pro_section">Ticari Haklar &amp; Faturalandırma</string>
+    <string name="settings_debug_pro_label">Hata Ayıklama / QA Pro Önizlemesi</string>
+    <string name="settings_debug_pro_sub">Çevrimdışı doğrulama için Pro özelliklerini yerel olarak açıp kapatın</string>
+    <string name="settings_cloud_section">Çok Cihazlı Soy Ağacı Eşitlemesi</string>
+    <string name="settings_cloud_signed_out">İsteğe bağlı Google girişi, belgeleri ve soyadı dizinlerini özel bulut defterinize eşitler.</string>
+    <string name="settings_cloud_signed_in">%1$s olarak giriş yapıldı</string>
+    <string name="settings_sign_in_google">Google ile Giriş Yap</string>
+    <string name="settings_sign_out">Çıkış Yap</string>
+    <string name="settings_sync_now">Arşivi Şimdi Eşitle</string>
+    <string name="settings_appearance_section">Görünüm &amp; Erişilebilirlik</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Parşömen Açık</string>
+    <string name="settings_theme_dark">Ceviz Koyu</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_sub">Sistem duvar kağıdı tonlarını defter yüzeyleriyle harmanla</string>
+    <string name="settings_privacy_policy">Gizlilik Politikası</string>
+    <string name="settings_privacy_url" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#quill-index</string>
+
+    <string name="glossary_title">Tarihi Paleografi Kısaltmaları</string>
+    <string name="glossary_subtitle">Mektuplarda ve nüfus sayım defterlerinde bulunan 18.-20. yüzyıl katip kısaltmalarını çözün.</string>
+
+    <string name="widget_title">QuillIndex Folyo</string>
+    <string name="widget_surnames_count">%1$d dizine eklenmiş kayıt</string>
+    <string name="widget_open_workbench">Çalışma Tezgahını Aç</string>
+
+    <string name="shortcut_import_short">Tarama İçe Aktar</string>
+    <string name="shortcut_import_long">Arşiv Taraması İçe Aktar</string>
+    <string name="shortcut_index_short">Soyadı Dizini</string>
+    <string name="shortcut_index_long">Soyadı Dizinini Ara</string>
+
+    <string name="cd_plate_canvas">İnteraktif arşiv el yazması plakası ve bölünmüş karşılaştırıcı</string>
+    <string name="cd_document_selector">Arşiv el yazması folyosunu seç</string>
+</resources>

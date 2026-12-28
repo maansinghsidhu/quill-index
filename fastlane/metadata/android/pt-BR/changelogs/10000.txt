@@ -1,0 +1,1 @@
+Lançamento inicial do QuillIndex com suporte a tradução em português do Brasil para paleografia e censos.

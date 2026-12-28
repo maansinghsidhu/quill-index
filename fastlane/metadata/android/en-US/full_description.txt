@@ -1,0 +1,15 @@
+QuillIndex turns faded 19th-century cursive letters, antique postcards, and multi-column census ledgers into structured, searchable genealogy records.
+
+Why genealogists and archivists choose QuillIndex:
+• Live Ink-Bleed & Stain Removal Canvas: On-device CLAHE adaptive contrast and iron-gall channel isolation clarify faint handwriting and reduce reverse-side bleed-through before you read or transcribe.
+• Synchronized Split-Scroll Workbench: Compare the original scan beside the enhanced plate with a draggable curtain, tap any line bounding box to jump straight to that transcript row, and edit line by line.
+• Guided Census-Column Grid Slicer: Divide wide census pages into clean columns (Line, Surname & Given, Age, Birthplace, Occupation) and export formula-safe CSV or Markdown with zero sign-up wall.
+• Instant Local Surname, Date & Place Index: Search across names, dates, and parishes inside your active folio, plus consult the built-in Historical Abbreviations Glossary (do., Xber, inst., ult., aet., viz.).
+• Zero-Permission Photo Picker & Share Target: Import scans directly from your gallery or share any image into QuillIndex. Includes a Jetpack Glance home-screen folio widget.
+
+QuillIndex Pro (Optional Upgrade):
+• Gemini 2.5 Flash Paleography Engine: Multimodal AI transcription tuned for historical handwriting, returning confidence-tagged lines and structured census columns.
+• Side-by-Side PDF Dossier & ZIP Research Bundle: Export an archival PDF pairing the enhanced plate beside the line-anchored transcript, or share a full ZIP bundle.
+• Cross-Document Surname Index & Multi-Device Sync: Search surnames across your entire archive and back up securely with optional Google sign-in.
+
+100% offline-capable core tools, zero ads, and no forced login.

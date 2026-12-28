@@ -1,0 +1,5 @@
+Rilascio iniziale 1.0.0 di QuillIndex:
+- Banco di lavoro CLAHE per contrasto e rimozione macchie d'inchiostro su dispositivo
+- Editor di trascrizione in corsivo ancorato a righe e tagliagriglia per censimenti
+- Indice locale di cognomi, date e luoghi con glossario delle abbreviazioni storiche
+- Esportazione Markdown e CSV con paleografia opzionale Pro Gemini 2.5 Flash, dossier PDF e sincronizzazione cloud
