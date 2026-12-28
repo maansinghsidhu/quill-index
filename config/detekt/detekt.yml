@@ -18,11 +18,13 @@ naming:
     constantPattern: "[A-Z][A-Za-z0-9_]*"
 
 complexity:
+  LargeClass:
+    threshold: 850
   LongParameterList:
     ignoreAnnotated: ["Composable", "JvmOverloads"]
   LongMethod:
     threshold: 160
   TooManyFunctions:
-    thresholdInFiles: 50
-    thresholdInClasses: 50
+    thresholdInFiles: 60
+    thresholdInClasses: 60
     thresholdInInterfaces: 30

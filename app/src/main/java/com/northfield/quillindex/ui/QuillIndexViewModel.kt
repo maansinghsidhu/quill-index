@@ -3,7 +3,6 @@ package com.northfield.quillindex.ui
 import android.app.Activity
 import android.app.Application
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
@@ -17,6 +16,7 @@ import com.northfield.quillindex.data.export.DossierExportManager
 import com.northfield.quillindex.data.export.ExportedDossierArtifact
 import com.northfield.quillindex.data.local.ArchiveRepository
 import com.northfield.quillindex.data.local.ManuscriptDocument
+import com.northfield.quillindex.data.local.PlateImportHelper
 import com.northfield.quillindex.data.local.QuillIndexDatabase
 import com.northfield.quillindex.data.local.QuillIndexPreferences
 import com.northfield.quillindex.data.local.ThemeMode
@@ -55,10 +55,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import java.io.ByteArrayOutputStream
-import java.io.File
-import java.io.FileOutputStream
-import java.io.InputStream
 
 enum class WorkbenchDestination {
     WORKBENCH,
@@ -497,51 +493,14 @@ class QuillIndexViewModel @JvmOverloads constructor(
     fun importBitmapFromCamera(bitmap: Bitmap) {
         viewModelScope.launch {
             val docId = "scan-${System.currentTimeMillis()}"
-            val savedPath = withContext(Dispatchers.IO) {
-                val scansDir = File(getApplication<Application>().filesDir, "scans").apply { mkdirs() }
-                val file = File(scansDir, "$docId.png")
-                FileOutputStream(file).use { out ->
-                    bitmap.compress(Bitmap.CompressFormat.PNG, 92, out)
-                }
-                file.absolutePath
-            }
+            val savedPath = PlateImportHelper.saveBitmapScan(getApplication(), docId, bitmap)
             createDocumentForScan(docId, "Camera Scan Folio", savedPath)
         }
     }
 
     fun importImageFromUri(uri: Uri) {
         viewModelScope.launch {
-            val app = getApplication<Application>()
-            val resultPath = withContext(Dispatchers.IO) {
-                runCatching {
-                    val pfd = app.contentResolver.openFileDescriptor(uri, "r")
-                    val sizeBytes = pfd?.statSize ?: 1_024L
-                    pfd?.close()
-                    if (sizeBytes > ImportBoundsValidator.MAX_IMPORT_BYTES) {
-                        return@runCatching null
-                    }
-                    val bytes = app.contentResolver.openInputStream(uri)?.use {
-                        readStreamBounded(it, ImportBoundsValidator.MAX_IMPORT_BYTES)
-                    } ?: return@runCatching null
-                    if (!ImportBoundsValidator.isFileSizeAllowed(bytes.size.toLong())) {
-                        return@runCatching null
-                    }
-                    val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, boundsOpts)
-                    val sample = calculateInSampleSize(boundsOpts.outWidth, boundsOpts.outHeight, 720, 960)
-                    val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sample }
-                    val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)
-                        ?: return@runCatching null
-
-                    val docId = "pick-${System.currentTimeMillis()}"
-                    val scansDir = File(app.filesDir, "scans").apply { mkdirs() }
-                    val file = File(scansDir, "$docId.png")
-                    FileOutputStream(file).use { out ->
-                        decoded.compress(Bitmap.CompressFormat.PNG, 92, out)
-                    }
-                    docId to file.absolutePath
-                }.getOrNull()
-            }
+            val resultPath = PlateImportHelper.importImageFromUri(getApplication(), uri)
             if (resultPath == null) {
                 showMessage("Scan exceeds 10 MB limit or could not be decoded.")
                 return@launch
@@ -779,7 +738,7 @@ class QuillIndexViewModel @JvmOverloads constructor(
         transientState.update { it.copy(isProcessingPlate = true) }
         renderPlateJob = viewModelScope.launch {
             val (orig, enhanced) = withContext(Dispatchers.Default) {
-                val base = loadBaseBitmap(doc, lines)
+                val base = PlateImportHelper.loadBaseBitmap(doc, lines)
                 val out = InkEnhancementEngine.enhanceBitmap(base, doc.filterParams)
                 base to out
             }
@@ -793,30 +752,6 @@ class QuillIndexViewModel @JvmOverloads constructor(
         }
     }
 
-    private fun loadBaseBitmap(
-        doc: ManuscriptDocument,
-        lines: List<LineAnchor>,
-    ): Bitmap {
-        val path = doc.imagePath
-        if (!path.isNullOrBlank()) {
-            val file = File(path)
-            if (file.exists()) {
-                val decoded = BitmapFactory.decodeFile(file.absolutePath)
-                if (decoded != null) {
-                    val targetW = 360
-                    val targetH = ((decoded.height.toFloat() / decoded.width.coerceAtLeast(1)) * targetW)
-                        .toInt()
-                        .coerceIn(240, 520)
-                    return Bitmap.createScaledBitmap(decoded, targetW, targetH, true)
-                }
-            }
-        }
-        val w = 360
-        val h = 440
-        val pixels = InkEnhancementEngine.generateProceduralPlate(w, h, doc.recordType, lines)
-        return Bitmap.createBitmap(pixels, w, h, Bitmap.Config.ARGB_8888)
-    }
-
     private suspend fun updateWidgetSnapshot(
         doc: ManuscriptDocument,
         lines: List<LineAnchor>,
@@ -826,32 +761,6 @@ class QuillIndexViewModel @JvmOverloads constructor(
         val snippet = lines.firstOrNull()?.text ?: doc.eraLabel
         preferences.setWidgetSnapshot(doc.id, doc.title, surnameCount, snippet)
         runCatching { QuillIndexWidget().updateAll(getApplication()) }
-    }
-
-    private fun readStreamBounded(input: InputStream, maxBytes: Long): ByteArray? {
-        val out = ByteArrayOutputStream()
-        val buf = ByteArray(8192)
-        var total = 0L
-        while (true) {
-            val n = input.read(buf)
-            if (n <= 0) break
-            total += n
-            if (total > maxBytes) return null
-            out.write(buf, 0, n)
-        }
-        return out.toByteArray()
-    }
-
-    private fun calculateInSampleSize(width: Int, height: Int, reqWidth: Int, reqHeight: Int): Int {
-        var inSampleSize = 1
-        if (height > reqHeight || width > reqWidth) {
-            val halfH = height / 2
-            val halfW = width / 2
-            while ((halfH / inSampleSize) >= reqHeight && (halfW / inSampleSize) >= reqWidth) {
-                inSampleSize *= 2
-            }
-        }
-        return inSampleSize
     }
 
     companion object {
