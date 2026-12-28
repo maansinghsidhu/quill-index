@@ -3,6 +3,7 @@ package com.northfield.quillindex.ui.screens
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -153,7 +154,7 @@ private fun CloudSyncSection(
     onGoogleSignOut: () -> Unit,
     onSyncCloud: () -> Unit,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
     SettingsSectionCard(title = stringResource(R.string.settings_cloud_section)) {
         Text(
             text = if (signedInEmail.isNullOrBlank()) {
