@@ -92,6 +92,23 @@ object InkEnhancementEngine {
         (norm.pow(gammaVal) * 255f).roundToInt().coerceIn(0, 255)
     }
 
+    private data class ClaheGridConfig(
+        val width: Int,
+        val height: Int,
+        val gridX: Int,
+        val gridY: Int,
+        val tileW: Int,
+        val tileH: Int,
+    )
+
+    private data class PlateShadingContext(
+        val stainCx: Float,
+        val stainCy: Float,
+        val stainRadius: Float,
+        val recordType: DocumentRecordType,
+        val lineAnchors: List<LineAnchor>,
+    )
+
     private fun applyClahe(
         luma: IntArray,
         width: Int,
@@ -100,34 +117,37 @@ object InkEnhancementEngine {
     ): IntArray {
         val gridX = TILE_GRID_X.coerceAtMost(width / 2).coerceAtLeast(2)
         val gridY = TILE_GRID_Y.coerceAtMost(height / 2).coerceAtLeast(2)
-        val tileW = (width + gridX - 1) / gridX
-        val tileH = (height + gridY - 1) / gridY
+        val cfg = ClaheGridConfig(
+            width = width,
+            height = height,
+            gridX = gridX,
+            gridY = gridY,
+            tileW = (width + gridX - 1) / gridX,
+            tileH = (height + gridY - 1) / gridY,
+        )
         val luts = Array(gridY) { ty ->
             Array(gridX) { tx ->
-                buildTileLut(luma, width, height, tx, ty, tileW, tileH, clipMultiplier)
+                buildTileLut(luma, cfg, tx, ty, clipMultiplier)
             }
         }
-        return interpolateTiles(luma, width, height, gridX, gridY, tileW, tileH, luts)
+        return interpolateTiles(luma, cfg, luts)
     }
 
     private fun buildTileLut(
         luma: IntArray,
-        width: Int,
-        height: Int,
+        cfg: ClaheGridConfig,
         tx: Int,
         ty: Int,
-        tileW: Int,
-        tileH: Int,
         clipMultiplier: Float,
     ): IntArray {
-        val x0 = tx * tileW
-        val x1 = ((tx + 1) * tileW).coerceAtMost(width)
-        val y0 = ty * tileH
-        val y1 = ((ty + 1) * tileH).coerceAtMost(height)
+        val x0 = tx * cfg.tileW
+        val x1 = ((tx + 1) * cfg.tileW).coerceAtMost(cfg.width)
+        val y0 = ty * cfg.tileH
+        val y1 = ((ty + 1) * cfg.tileH).coerceAtMost(cfg.height)
         val hist = IntArray(HIST_BINS)
         var tilePixels = 0
         for (y in y0 until y1) {
-            val rowOffset = y * width
+            val rowOffset = y * cfg.width
             for (x in x0 until x1) {
                 hist[luma[rowOffset + x]]++
                 tilePixels++
@@ -158,25 +178,20 @@ object InkEnhancementEngine {
 
     private fun interpolateTiles(
         luma: IntArray,
-        width: Int,
-        height: Int,
-        gridX: Int,
-        gridY: Int,
-        tileW: Int,
-        tileH: Int,
+        cfg: ClaheGridConfig,
         luts: Array<Array<IntArray>>,
     ): IntArray {
-        val out = IntArray(width * height)
-        for (y in 0 until height) {
-            val fy = ((y + 0.5f) / tileH) - 0.5f
-            val ty0 = fy.toInt().coerceIn(0, gridY - 1)
-            val ty1 = (ty0 + 1).coerceAtMost(gridY - 1)
+        val out = IntArray(cfg.width * cfg.height)
+        for (y in 0 until cfg.height) {
+            val fy = ((y + 0.5f) / cfg.tileH) - 0.5f
+            val ty0 = fy.toInt().coerceIn(0, cfg.gridY - 1)
+            val ty1 = (ty0 + 1).coerceAtMost(cfg.gridY - 1)
             val wy = (fy - ty0).coerceIn(0f, 1f)
-            val rowOffset = y * width
-            for (x in 0 until width) {
-                val fx = ((x + 0.5f) / tileW) - 0.5f
-                val tx0 = fx.toInt().coerceIn(0, gridX - 1)
-                val tx1 = (tx0 + 1).coerceAtMost(gridX - 1)
+            val rowOffset = y * cfg.width
+            for (x in 0 until cfg.width) {
+                val fx = ((x + 0.5f) / cfg.tileW) - 0.5f
+                val tx0 = fx.toInt().coerceIn(0, cfg.gridX - 1)
+                val tx1 = (tx0 + 1).coerceAtMost(cfg.gridX - 1)
                 val wx = (fx - tx0).coerceIn(0f, 1f)
                 val v = luma[rowOffset + x]
                 val top = luts[ty0][tx0][v] + (luts[ty0][tx1][v] - luts[ty0][tx0][v]) * wx
@@ -194,9 +209,13 @@ object InkEnhancementEngine {
         lineAnchors: List<LineAnchor>,
     ): IntArray {
         val pixels = IntArray(width * height)
-        val stainCx = width * 0.74f
-        val stainCy = height * 0.28f
-        val stainRadius = width * 0.26f
+        val ctx = PlateShadingContext(
+            stainCx = width * 0.74f,
+            stainCy = height * 0.28f,
+            stainRadius = width * 0.26f,
+            recordType = recordType,
+            lineAnchors = lineAnchors,
+        )
 
         for (y in 0 until height) {
             val yf = y.toFloat() / height
@@ -207,11 +226,7 @@ object InkEnhancementEngine {
                     y = y,
                     xf = x.toFloat() / width,
                     yf = yf,
-                    stainCx = stainCx,
-                    stainCy = stainCy,
-                    stainRadius = stainRadius,
-                    recordType = recordType,
-                    lineAnchors = lineAnchors,
+                    ctx = ctx,
                 )
             }
         }
@@ -223,22 +238,18 @@ object InkEnhancementEngine {
         y: Int,
         xf: Float,
         yf: Float,
-        stainCx: Float,
-        stainCy: Float,
-        stainRadius: Float,
-        recordType: DocumentRecordType,
-        lineAnchors: List<LineAnchor>,
+        ctx: PlateShadingContext,
     ): Int {
         val grain = ((x * 37 + y * 91) and 0x0F) - 8
         var r = 228 + grain
         var g = 212 + grain
         var b = 178 + grain
 
-        val dx = x - stainCx
-        val dy = y - stainCy
+        val dx = x - ctx.stainCx
+        val dy = y - ctx.stainCy
         val dist = sqrt(dx * dx + dy * dy)
-        if (dist < stainRadius) {
-            val f = 1f - (dist / stainRadius)
+        if (dist < ctx.stainRadius) {
+            val f = 1f - (dist / ctx.stainRadius)
             r = (r - (12 * f).roundToInt()).coerceIn(140, 255)
             g = (g - (34 * f).roundToInt()).coerceIn(120, 255)
             b = (b - (68 * f).roundToInt()).coerceIn(80, 255)
@@ -251,13 +262,13 @@ object InkEnhancementEngine {
             b -= 22
         }
 
-        if (recordType == DocumentRecordType.CENSUS_LEDGER && isCensusColumnRule(xf, yf)) {
+        if (ctx.recordType == DocumentRecordType.CENSUS_LEDGER && isCensusColumnRule(xf, yf)) {
             r -= 46
             g -= 48
             b -= 40
         }
 
-        val inkDrop = computeCursiveStrokeDrop(xf, yf, lineAnchors)
+        val inkDrop = computeCursiveStrokeDrop(xf, yf, ctx.lineAnchors)
         if (inkDrop > 0) {
             r -= inkDrop
             g -= inkDrop + 8

@@ -78,6 +78,7 @@ fun InkBleedFilterCanvas(
             .testTag("canvas_ink_workbench")
             .semantics { contentDescription = canvasCd },
     ) {
+        val palette = PlateLayerPalette(primaryColor, secondaryColor, tertiaryColor)
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
@@ -100,16 +101,16 @@ fun InkBleedFilterCanvas(
                 },
         ) {
             drawArchivalPlateLayers(
-                origImage = origImage,
-                enhImage = enhImage,
-                filterParams = filterParams,
-                lines = lines,
-                activeLineIndex = activeLineIndex,
-                columnStops = columnStops,
-                showCensusGrid = showCensusGrid,
-                primaryColor = primaryColor,
-                secondaryColor = secondaryColor,
-                tertiaryColor = tertiaryColor,
+                state = PlateRenderState(
+                    origImage = origImage,
+                    enhImage = enhImage,
+                    filterParams = filterParams,
+                    lines = lines,
+                    activeLineIndex = activeLineIndex,
+                    columnStops = columnStops,
+                    showCensusGrid = showCensusGrid,
+                ),
+                palette = palette,
             )
         }
 
@@ -146,55 +147,68 @@ fun InkBleedFilterCanvas(
     }
 }
 
+private data class PlateLayerPalette(
+    val primaryColor: Color,
+    val secondaryColor: Color,
+    val tertiaryColor: Color,
+)
+
+private data class PlateRenderState(
+    val origImage: ImageBitmap?,
+    val enhImage: ImageBitmap?,
+    val filterParams: InkFilterParams,
+    val lines: List<LineAnchor>,
+    val activeLineIndex: Int,
+    val columnStops: List<Float>,
+    val showCensusGrid: Boolean,
+)
+
 private fun DrawScope.drawArchivalPlateLayers(
-    origImage: ImageBitmap?,
-    enhImage: ImageBitmap?,
-    filterParams: InkFilterParams,
-    lines: List<LineAnchor>,
-    activeLineIndex: Int,
-    columnStops: List<Float>,
-    showCensusGrid: Boolean,
-    primaryColor: Color,
-    secondaryColor: Color,
-    tertiaryColor: Color,
+    state: PlateRenderState,
+    palette: PlateLayerPalette,
 ) {
     val w = size.width
     val h = size.height
-    val splitX = w * filterParams.splitPosition.coerceIn(0.08f, 0.92f)
+    val splitX = w * state.filterParams.splitPosition.coerceIn(0.08f, 0.92f)
 
-    if (origImage != null) {
+    if (state.origImage != null) {
         clipRect(left = 0f, top = 0f, right = splitX, bottom = h) {
-            drawImage(origImage, IntOffset.Zero, IntSize(w.roundToInt(), h.roundToInt()))
+            drawImage(state.origImage, IntOffset.Zero, IntSize(w.roundToInt(), h.roundToInt()))
         }
     }
-    if (enhImage != null) {
+    if (state.enhImage != null) {
         clipRect(left = splitX, top = 0f, right = w, bottom = h) {
-            drawImage(enhImage, IntOffset.Zero, IntSize(w.roundToInt(), h.roundToInt()))
+            drawImage(state.enhImage, IntOffset.Zero, IntSize(w.roundToInt(), h.roundToInt()))
         }
     }
 
-    lines.forEachIndexed { idx, line ->
+    state.lines.forEachIndexed { idx, line ->
         val topY = line.topFraction * h
         val bottomY = line.bottomFraction * h
-        val isSelected = idx == activeLineIndex
+        val isSelected = idx == state.activeLineIndex
+        val fill = if (isSelected) {
+            palette.primaryColor.copy(alpha = 0.18f)
+        } else {
+            palette.secondaryColor.copy(alpha = 0.06f)
+        }
         drawRect(
-            color = if (isSelected) primaryColor.copy(alpha = 0.18f) else secondaryColor.copy(alpha = 0.06f),
+            color = fill,
             topLeft = Offset(w * 0.05f, topY),
             size = Size(w * 0.90f, (bottomY - topY).coerceAtLeast(6f)),
         )
         drawRect(
-            color = if (isSelected) primaryColor else secondaryColor.copy(alpha = 0.42f),
+            color = if (isSelected) palette.primaryColor else palette.secondaryColor.copy(alpha = 0.42f),
             topLeft = Offset(w * 0.05f, topY),
             size = Size(w * 0.90f, (bottomY - topY).coerceAtLeast(6f)),
             style = Stroke(width = if (isSelected) 3f else 1.2f),
         )
     }
 
-    if (showCensusGrid && columnStops.size >= 2) {
+    if (state.showCensusGrid && state.columnStops.size >= 2) {
         val dashEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f)
-        columnStops.forEach { stop ->
+        state.columnStops.forEach { stop ->
             drawLine(
-                color = secondaryColor.copy(alpha = 0.85f),
+                color = palette.secondaryColor.copy(alpha = 0.85f),
                 start = Offset(stop * w, h * 0.05f),
                 end = Offset(stop * w, h * 0.95f),
                 strokeWidth = 2.4f,
@@ -203,22 +217,22 @@ private fun DrawScope.drawArchivalPlateLayers(
         }
     }
 
-    if (filterParams.cropEnabled) {
-        val bounds = filterParams.cropBounds.clamped()
+    if (state.filterParams.cropEnabled) {
+        val bounds = state.filterParams.cropBounds.clamped()
         val top = bounds.top * h
         val bottom = bounds.bottom * h
         drawRect(Color.Black.copy(alpha = 0.28f), Offset.Zero, Size(w, top))
         drawRect(Color.Black.copy(alpha = 0.28f), Offset(0f, bottom), Size(w, (h - bottom).coerceAtLeast(0f)))
         drawRect(
-            color = tertiaryColor,
+            color = palette.tertiaryColor,
             topLeft = Offset(bounds.left * w, top),
             size = Size(((bounds.right - bounds.left) * w).coerceAtLeast(10f), (bottom - top).coerceAtLeast(10f)),
             style = Stroke(width = 3.5f),
         )
     }
 
-    drawLine(primaryColor, Offset(splitX, 0f), Offset(splitX, h), strokeWidth = 4f)
-    drawCircle(primaryColor, radius = 15f, center = Offset(splitX, h * 0.5f))
+    drawLine(palette.primaryColor, Offset(splitX, 0f), Offset(splitX, h), strokeWidth = 4f)
+    drawCircle(palette.primaryColor, radius = 15f, center = Offset(splitX, h * 0.5f))
     drawCircle(Color.White, radius = 6f, center = Offset(splitX, h * 0.5f))
 }
 
