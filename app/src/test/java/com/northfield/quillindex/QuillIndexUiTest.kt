@@ -41,13 +41,15 @@ class QuillIndexUiTest {
         composeRule.onNodeWithTag("canvas_ink_workbench").assertIsDisplayed()
 
         // Switch to Census Grid mode and add a census row
-        composeRule.onNodeWithTag("tab_census_grid").performScrollTo().performClick()
+        composeRule.onNodeWithTag("tab_census_grid").performScrollTo()
+        composeRule.onNodeWithTag("tab_census_grid").assertIsDisplayed().performClick()
         composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 8_000) {
             Thread.sleep(25)
             composeRule.onAllNodesWithTag("btn_add_census_row").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("btn_add_census_row").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_add_census_row").performScrollTo()
+        composeRule.onNodeWithTag("btn_add_census_row").assertIsDisplayed().performClick()
         composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 12_000) {
             Thread.sleep(25)

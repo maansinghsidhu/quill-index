@@ -37,9 +37,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -314,27 +311,28 @@ private fun EditorModeSwitcher(
     editorMode: EditorPaneMode,
     onEditorModeChange: (EditorPaneMode) -> Unit,
 ) {
-    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-        SegmentedButton(
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        FilterChip(
             selected = editorMode == EditorPaneMode.CURSIVE_LINES,
             onClick = { onEditorModeChange(EditorPaneMode.CURSIVE_LINES) },
-            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+            label = { Text(stringResource(R.string.tab_cursive_lines)) },
             modifier = Modifier
+                .weight(1f)
                 .heightIn(min = 48.dp)
                 .testTag("tab_cursive_lines"),
-        ) {
-            Text(stringResource(R.string.tab_cursive_lines))
-        }
-        SegmentedButton(
+        )
+        FilterChip(
             selected = editorMode == EditorPaneMode.CENSUS_GRID,
             onClick = { onEditorModeChange(EditorPaneMode.CENSUS_GRID) },
-            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+            label = { Text(stringResource(R.string.tab_census_grid)) },
             modifier = Modifier
+                .weight(1f)
                 .heightIn(min = 48.dp)
                 .testTag("tab_census_grid"),
-        ) {
-            Text(stringResource(R.string.tab_census_grid))
-        }
+        )
     }
 }
 
