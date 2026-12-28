@@ -16,6 +16,7 @@ import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.acknowledgePurchase
 import com.android.billingclient.api.queryProductDetails
 import com.android.billingclient.api.queryPurchasesAsync
+import com.northfield.quillindex.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -72,7 +73,11 @@ data class BillingEntitlementState(
     },
 ) {
     val effectiveTier: AppTier
-        get() = if (hasPlayPurchase || debugProPreview) AppTier.PRO else AppTier.FREE
+        get() = if (hasPlayPurchase || (BuildConfig.DEBUG && debugProPreview)) {
+            AppTier.PRO
+        } else {
+            AppTier.FREE
+        }
 
     val isPro: Boolean
         get() = effectiveTier == AppTier.PRO
@@ -141,7 +146,9 @@ class PlayBillingRepository(
     }
 
     fun setDebugProPreview(enabled: Boolean) {
-        _state.update { it.copy(debugProPreview = enabled) }
+        if (BuildConfig.DEBUG) {
+            _state.update { it.copy(debugProPreview = enabled) }
+        }
     }
 
     fun refreshOnResume() {

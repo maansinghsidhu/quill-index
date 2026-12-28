@@ -16,5 +16,5 @@
 
 ## اتصل بنا
 إذا كان لديك أي أسئلة، اتصل بنا على:
-- **البريد الإلكتروني:** maanindersinghsidhu@gmail.com
+- **البريد الإلكتروني:** support@northfieldsoftware.co.uk
 - **العنوان:** 89 Queens Head Road, Birmingham, UK

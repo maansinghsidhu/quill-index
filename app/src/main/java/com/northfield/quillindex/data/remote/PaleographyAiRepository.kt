@@ -8,6 +8,7 @@ import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.content
 import com.northfield.quillindex.domain.CensusRowRecord
 import com.northfield.quillindex.domain.DocumentRecordType
+import com.northfield.quillindex.domain.ImportBoundsValidator
 import com.northfield.quillindex.domain.LineAnchor
 import com.northfield.quillindex.domain.PaleographyResult
 import com.northfield.quillindex.domain.SampleArchives
@@ -92,7 +93,7 @@ class PaleographyAiRepository(private val context: Context) {
             .removeSuffix("```")
             .trim()
         val parsed = json.decodeFromString<GeminiPaleographyPayload>(cleaned)
-        val lines = parsed.lines.mapIndexed { idx, dto ->
+        val lines = parsed.lines.take(ImportBoundsValidator.MAX_IMPORT_LINES).mapIndexed { idx, dto ->
             val top = dto.topFraction.coerceIn(0.02f, 0.92f)
             val bottom = dto.bottomFraction.coerceIn((top + 0.04f).coerceAtMost(0.98f), 0.98f)
             LineAnchor(
@@ -100,14 +101,14 @@ class PaleographyAiRepository(private val context: Context) {
                 lineNumber = dto.lineNumber.coerceAtLeast(1),
                 topFraction = top,
                 bottomFraction = bottom,
-                text = dto.text.trim(),
+                text = dto.text.trim().take(1_000),
                 confidence = dto.confidence.coerceIn(1, 100),
-                extractedNames = dto.names,
-                extractedDates = dto.dates,
-                extractedPlaces = dto.places,
+                extractedNames = dto.names.take(16),
+                extractedDates = dto.dates.take(16),
+                extractedPlaces = dto.places.take(16),
             )
         }
-        val rows = parsed.censusRows.mapIndexed { idx, row ->
+        val rows = parsed.censusRows.take(ImportBoundsValidator.MAX_IMPORT_LINES).mapIndexed { idx, row ->
             CensusRowRecord(
                 id = "$documentId-ai-row-${idx + 1}",
                 rowOrder = idx + 1,

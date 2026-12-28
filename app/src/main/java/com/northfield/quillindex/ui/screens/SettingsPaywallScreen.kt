@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.northfield.quillindex.BuildConfig
 import com.northfield.quillindex.R
 import com.northfield.quillindex.data.local.ThemeMode
 import com.northfield.quillindex.ui.QuillUiState
@@ -90,6 +91,7 @@ fun SettingsPaywallScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ProBillingSection(
     debugProChecked: Boolean,
@@ -98,14 +100,14 @@ private fun ProBillingSection(
     onToggleDebugPro: (Boolean) -> Unit,
 ) {
     SettingsSectionCard(title = stringResource(R.string.settings_pro_section)) {
-        Row(
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Button(
                 onClick = onOpenPaywall,
                 modifier = Modifier
-                    .weight(1f)
                     .heightIn(min = 48.dp)
                     .testTag("btn_open_paywall"),
             ) {
@@ -121,26 +123,31 @@ private fun ProBillingSection(
                 Text(stringResource(R.string.action_restore_purchases))
             }
         }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-                Text(stringResource(R.string.settings_debug_pro_label), style = MaterialTheme.typography.bodyMedium)
-                Text(
-                    stringResource(R.string.settings_debug_pro_sub),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+        if (BuildConfig.DEBUG) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                    Text(
+                        stringResource(R.string.settings_debug_pro_label),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
+                        stringResource(R.string.settings_debug_pro_sub),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(
+                    checked = debugProChecked,
+                    onCheckedChange = onToggleDebugPro,
+                    modifier = Modifier.testTag("switch_debug_pro_preview"),
                 )
             }
-            Switch(
-                checked = debugProChecked,
-                onCheckedChange = onToggleDebugPro,
-                modifier = Modifier.testTag("switch_debug_pro_preview"),
-            )
         }
     }
 }
@@ -270,14 +277,14 @@ private fun AppearanceSection(
                 modifier = Modifier.testTag("switch_dynamic_color"),
             )
         }
-        Row(
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             OutlinedButton(
                 onClick = onResetSamples,
                 modifier = Modifier
-                    .weight(1f)
                     .heightIn(min = 48.dp)
                     .testTag("btn_reset_samples"),
             ) {

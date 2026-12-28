@@ -16,4 +16,4 @@
 
 ## プライバシーとサポート
 - プライバシーポリシー：[PRIVACY_POLICY.ja.md](PRIVACY_POLICY.ja.md)
-- 開発者：Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+- 開発者：Northfield Software LTD (`support@northfieldsoftware.co.uk`)

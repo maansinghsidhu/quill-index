@@ -18,7 +18,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -67,6 +69,9 @@ fun InkBleedFilterCanvas(
 
     val origImage = remember(originalPlate) { originalPlate?.asImageBitmap() }
     val enhImage = remember(enhancedPlate) { enhancedPlate?.asImageBitmap() }
+    val latestLines by rememberUpdatedState(lines)
+    val latestOnSelectLine by rememberUpdatedState(onSelectLine)
+    val latestOnSplitChange by rememberUpdatedState(onSplitPositionChange)
 
     Box(
         modifier = modifier
@@ -82,21 +87,21 @@ fun InkBleedFilterCanvas(
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
-                .pointerInput(lines) {
+                .pointerInput(Unit) {
                     detectTapGestures { offset ->
                         val yf = (offset.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f)
-                        val tappedIndex = lines.indexOfFirst { yf in it.topFraction..it.bottomFraction }
+                        val tappedIndex = latestLines.indexOfFirst { yf in it.topFraction..it.bottomFraction }
                         if (tappedIndex >= 0) {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onSelectLine(tappedIndex)
+                            latestOnSelectLine(tappedIndex)
                         }
                     }
                 }
-                .pointerInput(filterParams.splitPosition) {
+                .pointerInput(Unit) {
                     detectHorizontalDragGestures { change, _ ->
                         change.consume()
                         val nextSplit = (change.position.x / size.width.coerceAtLeast(1)).coerceIn(0.08f, 0.92f)
-                        onSplitPositionChange(nextSplit)
+                        latestOnSplitChange(nextSplit)
                     }
                 },
         ) {

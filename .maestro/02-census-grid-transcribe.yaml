@@ -1,0 +1,56 @@
+appId: com.northfield.quillindex
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "canvas_ink_workbench"
+    timeout: 15000
+- tapOn:
+    id: "doc_chip_doc-census-1890"
+- tapOn:
+    id: "btn_ai_transcribe"
+- swipe:
+    start: "8%, 78%"
+    end: "8%, 25%"
+    duration: 450
+- scrollUntilVisible:
+    element:
+      id: "tab_census_grid"
+    direction: DOWN
+    timeout: 12000
+- tapOn:
+    id: "tab_census_grid"
+- extendedWaitUntil:
+    visible:
+      id: "btn_add_census_row"
+    timeout: 8000
+- tapOn:
+    id: "btn_add_census_row"
+- scrollUntilVisible:
+    element:
+      id: "census_row_5"
+    direction: DOWN
+    timeout: 15000
+- assertVisible:
+    id: "census_row_5"
+- scrollUntilVisible:
+    element:
+      id: "btn_export_sheet"
+    direction: UP
+    timeout: 15000
+- tapOn:
+    id: "btn_export_sheet"
+- extendedWaitUntil:
+    visible:
+      id: "sheet_export_root"
+    timeout: 8000
+- tapOn:
+    id: "btn_export_csv"
+- extendedWaitUntil:
+    visible:
+      id: "btn_share_last_artifact"
+    timeout: 8000
+- takeScreenshot: "02-census-grid-transcribe"
+- tapOn:
+    id: "btn_close_export_sheet"

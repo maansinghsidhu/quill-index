@@ -16,4 +16,4 @@
 
 ## Privacidade e Suporte
 - Política de Privacidade: [PRIVACY_POLICY.pt-BR.md](PRIVACY_POLICY.pt-BR.md)
-- Desenvolvedor: Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+- Desenvolvedor: Northfield Software LTD (`support@northfieldsoftware.co.uk`)

@@ -16,4 +16,4 @@
 
 ## Datenschutz & Support
 - Datenschutzrichtlinie: [PRIVACY_POLICY.de.md](PRIVACY_POLICY.de.md)
-- Entwickler: Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+- Entwickler: Northfield Software LTD (`support@northfieldsoftware.co.uk`)

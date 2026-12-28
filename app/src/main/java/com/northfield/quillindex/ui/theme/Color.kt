@@ -24,7 +24,7 @@ val AgedBrass = Color(0xFF6D4C1D)
 val AgedBrassContainer = Color(0xFFF3E5CE)
 val AgedBrassOnContainer = Color(0xFF3E2A0B)
 
-val LightOutline = Color(0xFF7A6E62)
+val LightOutline = Color(0xFF6D6257)
 val LightOutlineVariant = Color(0xFFD2C8B6)
 val LightError = Color(0xFFB42318)
 

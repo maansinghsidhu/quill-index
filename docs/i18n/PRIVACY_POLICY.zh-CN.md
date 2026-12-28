@@ -2,7 +2,7 @@
 
 **生效日期：** 2026年12月28日  
 **開發者：** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**聯絡方式：** `maanindersinghsidhu@gmail.com` · `+447821354276`
+**聯絡方式：** `support@northfieldsoftware.co.uk` · `+447821354276`
 
 ## 1. 離線優先本機儲存
 QuillIndex 預設離線運作。檔案掃描檔、CLAHE 濾鏡設定、行對齊轉錄本、戶口普查列以及姓氏索引均安全儲存於您裝置內應用程式專屬的 Room 資料庫與 DataStore 偏好設定中。
@@ -17,4 +17,4 @@ QuillIndex 預設離線運作。檔案掃描檔、CLAHE 濾鏡設定、行對齊
 - QuillIndex 包含 **零廣告** 與 **零第三方行為分析 SDK**。
 
 ## 4. 資料刪除
-您隨透過與 `maanindersinghsidhu@gmail.com` 聯絡，隨時登出、清除本機範例文件或要求完整刪除雲端同步記錄。
+您隨透過與 `support@northfieldsoftware.co.uk` 聯絡，隨時登出、清除本機範例文件或要求完整刪除雲端同步記錄。

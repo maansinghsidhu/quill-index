@@ -1,0 +1,65 @@
+appId: com.northfield.quillindex
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "nav_settings"
+    timeout: 15000
+- tapOn:
+    id: "nav_settings"
+- extendedWaitUntil:
+    visible:
+      id: "btn_open_paywall"
+    timeout: 8000
+- tapOn:
+    id: "btn_open_paywall"
+- extendedWaitUntil:
+    visible:
+      id: "sheet_paywall_root"
+    timeout: 8000
+- assertVisible:
+    id: "plan_quillindex_pro_yearly"
+- extendedWaitUntil:
+    visible:
+      id: "btn_close_paywall_sheet"
+    timeout: 8000
+- tapOn:
+    id: "btn_close_paywall_sheet"
+- tapOn:
+    id: "switch_debug_pro_preview"
+- tapOn:
+    id: "nav_index"
+- extendedWaitUntil:
+    visible:
+      id: "input_index_search"
+    timeout: 8000
+- tapOn:
+    id: "input_index_search"
+- inputText: "Whitaker"
+- hideKeyboard
+- extendedWaitUntil:
+    visible:
+      id: "index_hit_0"
+    timeout: 8000
+- tapOn:
+    id: "index_hit_0"
+- extendedWaitUntil:
+    visible:
+      id: "btn_export_sheet"
+    timeout: 8000
+- tapOn:
+    id: "btn_export_sheet"
+- extendedWaitUntil:
+    visible:
+      id: "btn_export_dossier_pdf"
+    timeout: 8000
+- tapOn:
+    id: "btn_export_dossier_pdf"
+- extendedWaitUntil:
+    visible:
+      id: "btn_share_last_artifact"
+    timeout: 8000
+- takeScreenshot: "03-pro-surname-dossier-pdf"
+- tapOn:
+    id: "btn_close_export_sheet"

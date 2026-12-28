@@ -2,7 +2,7 @@
 
 **Effective Date:** December 28, 2026  
 **Developer:** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**Contact:** `maanindersinghsidhu@gmail.com` · `+447821354276`
+**Contact:** `support@northfieldsoftware.co.uk` · `+447821354276`
 
 ## 1. Offline-First Local Storage
 QuillIndex operates offline by default. Archival scans, CLAHE filter settings, line-anchored transcriptions, census rows, and surname indices are stored locally on your device inside the app's private Room database and DataStore preferences.
@@ -17,4 +17,4 @@ QuillIndex operates offline by default. Archival scans, CLAHE filter settings, l
 - QuillIndex contains **zero advertisements** and **zero third-party behavioral analytics SDKs**.
 
 ## 4. Data Deletion
-You may sign out, clear local sample folios, or request complete deletion of cloud-synced records at any time by contacting `maanindersinghsidhu@gmail.com`.
+You may sign out, clear local sample folios, or request complete deletion of cloud-synced records at any time by contacting `support@northfieldsoftware.co.uk`.

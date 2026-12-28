@@ -16,4 +16,4 @@
 
 ## 개인정보 보호 및 지원
 - 개인정보 처리방침: [PRIVACY_POLICY.ko.md](PRIVACY_POLICY.ko.md)
-- 개발자: Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+- 개발자: Northfield Software LTD (`support@northfieldsoftware.co.uk`)

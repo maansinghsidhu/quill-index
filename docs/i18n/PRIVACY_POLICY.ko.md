@@ -2,7 +2,7 @@
 
 **시행일:** 2026년 12月 28日  
 **개발자:** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**연락처:** `maanindersinghsidhu@gmail.com` · `+447821354276`
+**연락처:** `support@northfieldsoftware.co.uk` · `+447821354276`
 
 ## 1. 오프라인 우선 로컬 저장소
 QuillIndex는 기본적으로 오프라인에서 작동합니다. 스캔, CLAHE 필터 설정, 필사본 및 성씨 색인은 앱의 개인 Room 데이터베이스와 DataStore 설정에 로컬로 안전하게 저장됩니다.
@@ -17,4 +17,4 @@ QuillIndex는 기본적으로 오프라인에서 작동합니다. 스캔, CLAHE 
 - QuillIndex에는 **광고가 전혀 없으며 제3자 행동 분석 SDK도 포함되어 있지 않습니다**.
 
 ## 4. 데이터 삭제
-`maanindersinghsidhu@gmail.com`으로 연락하여 언제든지 로그아웃, 로컬 샘플 폴리오 지우기 또는 클라우드 동기화 기록의 완전한 삭제를 요청하실 수 있습니다.
+`support@northfieldsoftware.co.uk`으로 연락하여 언제든지 로그아웃, 로컬 샘플 폴리오 지우기 또는 클라우드 동기화 기록의 완전한 삭제를 요청하실 수 있습니다.

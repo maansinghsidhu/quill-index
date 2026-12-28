@@ -2,7 +2,7 @@
 
 **Fecha de entrada en vigor:** 28 de diciembre de 2026  
 **Desarrollador:** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, Reino Unido  
-**Contacto:** `maanindersinghsidhu@gmail.com` · `+447821354276`
+**Contacto:** `support@northfieldsoftware.co.uk` · `+447821354276`
 
 ## 1. Almacenamiento local con prioridad offline
 QuillIndex opera sin conexión por defecto. Los escaneos, ajustes de filtros CLAHE, transcripciones, filas de censo e índices de apellidos se almacenan localmente en tu dispositivo dentro de la base de datos Room privada y preferencias DataStore.
@@ -17,4 +17,4 @@ QuillIndex opera sin conexión por defecto. Los escaneos, ajustes de filtros CLA
 - QuillIndex contiene **cero anuncios** y **cero SDKs de análisis de comportamiento de terceros**.
 
 ## 4. Eliminación de datos
-Puedes cerrar sesión, borrar folios locales o solicitar la eliminación completa de los registros en la nube contactando a `maanindersinghsidhu@gmail.com`.
+Puedes cerrar sesión, borrar folios locales o solicitar la eliminación completa de los registros en la nube contactando a `support@northfieldsoftware.co.uk`.

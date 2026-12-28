@@ -3,11 +3,12 @@ package com.northfield.quillindex.ui
 import android.app.Activity
 import android.app.Application
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.northfield.quillindex.BuildConfig
 import com.northfield.quillindex.data.billing.BillingEntitlementState
 import com.northfield.quillindex.data.billing.PlayBillingRepository
 import com.northfield.quillindex.data.billing.ProPlan
@@ -15,6 +16,7 @@ import com.northfield.quillindex.data.export.DossierExportManager
 import com.northfield.quillindex.data.export.ExportedDossierArtifact
 import com.northfield.quillindex.data.local.ArchiveRepository
 import com.northfield.quillindex.data.local.ManuscriptDocument
+import com.northfield.quillindex.data.local.PlateImportHelper
 import com.northfield.quillindex.data.local.QuillIndexDatabase
 import com.northfield.quillindex.data.local.QuillIndexPreferences
 import com.northfield.quillindex.data.local.ThemeMode
@@ -37,6 +39,7 @@ import com.northfield.quillindex.domain.SampleArchives
 import com.northfield.quillindex.widget.QuillIndexWidget
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -49,9 +52,9 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.io.FileOutputStream
 
 enum class WorkbenchDestination {
     WORKBENCH,
@@ -84,6 +87,7 @@ data class QuillUiState(
     val showExportSheet: Boolean = false,
     val showPaywallSheet: Boolean = false,
     val showGlossarySheet: Boolean = false,
+    val pendingPickerLaunch: Boolean = false,
     val lastExportArtifact: ExportedDossierArtifact? = null,
     val snackbarMessage: String? = null,
     val preferences: UserPreferencesSnapshot = UserPreferencesSnapshot(),
@@ -94,6 +98,7 @@ data class QuillUiState(
 @OptIn(ExperimentalCoroutinesApi::class)
 class QuillIndexViewModel @JvmOverloads constructor(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
     private val repository: ArchiveRepository = ArchiveRepository(
         QuillIndexDatabase.getInstance(application).quillIndexDao(),
     ),
@@ -104,8 +109,10 @@ class QuillIndexViewModel @JvmOverloads constructor(
     private val exportManager: DossierExportManager = DossierExportManager(application),
 ) : AndroidViewModel(application) {
 
-    private val selectedDocId = MutableStateFlow<String?>(null)
-    private val transientState = MutableStateFlow(TransientUiModel())
+    private val selectedDocId = MutableStateFlow(savedStateHandle.get<String>(KEY_DOC_ID))
+    private val transientState = MutableStateFlow(restoreTransientState())
+    private val editMutex = Mutex()
+    private var renderPlateJob: Job? = null
 
     private data class TransientUiModel(
         val destination: WorkbenchDestination = WorkbenchDestination.WORKBENCH,
@@ -122,8 +129,27 @@ class QuillIndexViewModel @JvmOverloads constructor(
         val showExportSheet: Boolean = false,
         val showPaywallSheet: Boolean = false,
         val showGlossarySheet: Boolean = false,
+        val pendingPickerLaunch: Boolean = false,
         val lastExportArtifact: ExportedDossierArtifact? = null,
         val snackbarMessage: String? = null,
+    )
+
+    private fun restoreTransientState(): TransientUiModel = TransientUiModel(
+        destination = WorkbenchDestination.entries.firstOrNull {
+            it.name == savedStateHandle.get<String>(KEY_DEST)
+        } ?: WorkbenchDestination.WORKBENCH,
+        editorMode = EditorPaneMode.entries.firstOrNull {
+            it.name == savedStateHandle.get<String>(KEY_EDITOR_MODE)
+        } ?: EditorPaneMode.CURSIVE_LINES,
+        activeLineIndex = savedStateHandle[KEY_LINE_INDEX] ?: 0,
+        showCensusGridOverlay = savedStateHandle[KEY_SHOW_GRID] ?: false,
+        indexSearchQuery = savedStateHandle[KEY_SEARCH_QUERY] ?: "",
+        indexFilterType = IndexEntryType.entries.firstOrNull {
+            it.name == savedStateHandle.get<String>(KEY_FILTER_TYPE)
+        },
+        showExportSheet = savedStateHandle[KEY_SHOW_EXPORT] ?: false,
+        showPaywallSheet = savedStateHandle[KEY_SHOW_PAYWALL] ?: false,
+        showGlossarySheet = savedStateHandle[KEY_SHOW_GLOSSARY] ?: false,
     )
 
     private val activeContentFlow = combine(
@@ -185,6 +211,7 @@ class QuillIndexViewModel @JvmOverloads constructor(
             showExportSheet = ui.showExportSheet,
             showPaywallSheet = ui.showPaywallSheet,
             showGlossarySheet = ui.showGlossarySheet,
+            pendingPickerLaunch = ui.pendingPickerLaunch,
             lastExportArtifact = ui.lastExportArtifact,
             snackbarMessage = ui.snackbarMessage,
             preferences = prefs,
@@ -206,8 +233,13 @@ class QuillIndexViewModel @JvmOverloads constructor(
         viewModelScope.launch {
             repository.ensureSeeded()
             val prefs = preferences.readOnce()
-            billingRepository.setDebugProPreview(prefs.debugProPreview)
-            selectedDocId.value = prefs.lastDocumentId
+            if (BuildConfig.DEBUG) {
+                billingRepository.setDebugProPreview(prefs.debugProPreview)
+            }
+            if (selectedDocId.value == null) {
+                selectedDocId.value = prefs.lastDocumentId
+                savedStateHandle[KEY_DOC_ID] = prefs.lastDocumentId
+            }
         }
 
         viewModelScope.launch {
@@ -237,20 +269,42 @@ class QuillIndexViewModel @JvmOverloads constructor(
     }
 
     fun navigateTo(dest: WorkbenchDestination) {
+        savedStateHandle[KEY_DEST] = dest.name
         transientState.update { it.copy(destination = dest) }
     }
 
+    fun handleShortcutAction(action: String) {
+        when (action) {
+            "index" -> navigateTo(WorkbenchDestination.INDEX)
+            "import" -> transientState.update { it.copy(pendingPickerLaunch = true) }
+        }
+    }
+
+    fun consumePendingPickerLaunch() {
+        transientState.update { it.copy(pendingPickerLaunch = false) }
+    }
+
+    fun notifyCameraPermissionNeeded() {
+        showMessage("Camera permission is needed to capture scans, or use Import Scan.")
+    }
+
     fun setEditorMode(mode: EditorPaneMode) {
+        savedStateHandle[KEY_EDITOR_MODE] = mode.name
+        val showGrid = mode == EditorPaneMode.CENSUS_GRID || transientState.value.showCensusGridOverlay
+        savedStateHandle[KEY_SHOW_GRID] = showGrid
         transientState.update {
             it.copy(
                 editorMode = mode,
-                showCensusGridOverlay = mode == EditorPaneMode.CENSUS_GRID || it.showCensusGridOverlay,
+                showCensusGridOverlay = showGrid,
             )
         }
     }
 
     fun selectDocument(documentId: String) {
         selectedDocId.value = documentId
+        savedStateHandle[KEY_DOC_ID] = documentId
+        savedStateHandle[KEY_DEST] = WorkbenchDestination.WORKBENCH.name
+        savedStateHandle[KEY_LINE_INDEX] = 0
         transientState.update {
             it.copy(
                 destination = WorkbenchDestination.WORKBENCH,
@@ -261,11 +315,15 @@ class QuillIndexViewModel @JvmOverloads constructor(
     }
 
     fun selectLine(index: Int) {
-        transientState.update { it.copy(activeLineIndex = index.coerceAtLeast(0)) }
+        val safe = index.coerceAtLeast(0)
+        savedStateHandle[KEY_LINE_INDEX] = safe
+        transientState.update { it.copy(activeLineIndex = safe) }
     }
 
     fun toggleCensusGridOverlay() {
-        transientState.update { it.copy(showCensusGridOverlay = !it.showCensusGridOverlay) }
+        val next = !transientState.value.showCensusGridOverlay
+        savedStateHandle[KEY_SHOW_GRID] = next
+        transientState.update { it.copy(showCensusGridOverlay = next) }
     }
 
     fun applyPreset(preset: InkFilterPreset) {
@@ -336,12 +394,15 @@ class QuillIndexViewModel @JvmOverloads constructor(
     }
 
     fun updateLineText(lineId: String, newText: String) {
-        val doc = uiState.value.activeDocument ?: return
-        val updatedLines = uiState.value.lines.map { line ->
-            if (line.id == lineId) line.copy(text = newText.take(500)) else line
-        }
         viewModelScope.launch {
-            repository.saveLinesAndReindex(doc, updatedLines, uiState.value.censusRows)
+            editMutex.withLock {
+                val state = uiState.value
+                val doc = state.activeDocument ?: return@withLock
+                val updatedLines = state.lines.map { line ->
+                    if (line.id == lineId) line.copy(text = newText.take(500)) else line
+                }
+                repository.saveLinesAndReindex(doc, updatedLines, state.censusRows)
+            }
         }
     }
 
@@ -388,12 +449,15 @@ class QuillIndexViewModel @JvmOverloads constructor(
     }
 
     fun updateCensusRow(updatedRow: CensusRowRecord) {
-        val doc = uiState.value.activeDocument ?: return
-        val updatedRows = uiState.value.censusRows.map {
-            if (it.id == updatedRow.id) updatedRow else it
-        }
         viewModelScope.launch {
-            repository.saveLinesAndReindex(doc, uiState.value.lines, updatedRows)
+            editMutex.withLock {
+                val state = uiState.value
+                val doc = state.activeDocument ?: return@withLock
+                val updatedRows = state.censusRows.map {
+                    if (it.id == updatedRow.id) updatedRow else it
+                }
+                repository.saveLinesAndReindex(doc, state.lines, updatedRows)
+            }
         }
     }
 
@@ -429,50 +493,14 @@ class QuillIndexViewModel @JvmOverloads constructor(
     fun importBitmapFromCamera(bitmap: Bitmap) {
         viewModelScope.launch {
             val docId = "scan-${System.currentTimeMillis()}"
-            val savedPath = withContext(Dispatchers.IO) {
-                val scansDir = File(getApplication<Application>().filesDir, "scans").apply { mkdirs() }
-                val file = File(scansDir, "$docId.png")
-                FileOutputStream(file).use { out ->
-                    bitmap.compress(Bitmap.CompressFormat.PNG, 92, out)
-                }
-                file.absolutePath
-            }
+            val savedPath = PlateImportHelper.saveBitmapScan(getApplication(), docId, bitmap)
             createDocumentForScan(docId, "Camera Scan Folio", savedPath)
         }
     }
 
     fun importImageFromUri(uri: Uri) {
         viewModelScope.launch {
-            val app = getApplication<Application>()
-            val resultPath = withContext(Dispatchers.IO) {
-                runCatching {
-                    val pfd = app.contentResolver.openFileDescriptor(uri, "r")
-                    val sizeBytes = pfd?.statSize ?: 1_024L
-                    pfd?.close()
-                    if (sizeBytes > ImportBoundsValidator.MAX_IMPORT_BYTES) {
-                        return@runCatching null
-                    }
-                    val bytes = app.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                        ?: return@runCatching null
-                    if (!ImportBoundsValidator.isFileSizeAllowed(bytes.size.toLong())) {
-                        return@runCatching null
-                    }
-                    val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, boundsOpts)
-                    val sample = calculateInSampleSize(boundsOpts.outWidth, boundsOpts.outHeight, 720, 960)
-                    val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sample }
-                    val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)
-                        ?: return@runCatching null
-
-                    val docId = "pick-${System.currentTimeMillis()}"
-                    val scansDir = File(app.filesDir, "scans").apply { mkdirs() }
-                    val file = File(scansDir, "$docId.png")
-                    FileOutputStream(file).use { out ->
-                        decoded.compress(Bitmap.CompressFormat.PNG, 92, out)
-                    }
-                    docId to file.absolutePath
-                }.getOrNull()
-            }
+            val resultPath = PlateImportHelper.importImageFromUri(getApplication(), uri)
             if (resultPath == null) {
                 showMessage("Scan exceeds 10 MB limit or could not be decoded.")
                 return@launch
@@ -482,18 +510,22 @@ class QuillIndexViewModel @JvmOverloads constructor(
     }
 
     fun setIndexSearchQuery(query: String) {
+        savedStateHandle[KEY_SEARCH_QUERY] = query
         transientState.update { it.copy(indexSearchQuery = query) }
     }
 
     fun setIndexFilterType(type: IndexEntryType?) {
-        transientState.update {
-            it.copy(indexFilterType = if (it.indexFilterType == type) null else type)
-        }
+        val next = if (transientState.value.indexFilterType == type) null else type
+        savedStateHandle[KEY_FILTER_TYPE] = next?.name
+        transientState.update { it.copy(indexFilterType = next) }
     }
 
     fun jumpToHit(hit: IndexedEntityHit) {
         val lineNum = hit.lineRef.removePrefix("L").toIntOrNull()?.minus(1)?.coerceAtLeast(0) ?: 0
         selectedDocId.value = hit.documentId
+        savedStateHandle[KEY_DOC_ID] = hit.documentId
+        savedStateHandle[KEY_DEST] = WorkbenchDestination.WORKBENCH.name
+        savedStateHandle[KEY_LINE_INDEX] = lineNum
         transientState.update {
             it.copy(
                 destination = WorkbenchDestination.WORKBENCH,
@@ -503,14 +535,17 @@ class QuillIndexViewModel @JvmOverloads constructor(
     }
 
     fun setExportSheetVisible(visible: Boolean) {
+        savedStateHandle[KEY_SHOW_EXPORT] = visible
         transientState.update { it.copy(showExportSheet = visible) }
     }
 
     fun setPaywallSheetVisible(visible: Boolean) {
+        savedStateHandle[KEY_SHOW_PAYWALL] = visible
         transientState.update { it.copy(showPaywallSheet = visible) }
     }
 
     fun setGlossarySheetVisible(visible: Boolean) {
+        savedStateHandle[KEY_SHOW_GLOSSARY] = visible
         transientState.update { it.copy(showGlossarySheet = visible) }
     }
 
@@ -598,6 +633,7 @@ class QuillIndexViewModel @JvmOverloads constructor(
     }
 
     fun setDebugProPreview(enabled: Boolean) {
+        if (!BuildConfig.DEBUG) return
         billingRepository.setDebugProPreview(enabled)
         viewModelScope.launch {
             preferences.setDebugProPreview(enabled)
@@ -698,10 +734,11 @@ class QuillIndexViewModel @JvmOverloads constructor(
         doc: ManuscriptDocument,
         lines: List<LineAnchor>,
     ) {
+        renderPlateJob?.cancel()
         transientState.update { it.copy(isProcessingPlate = true) }
-        viewModelScope.launch {
+        renderPlateJob = viewModelScope.launch {
             val (orig, enhanced) = withContext(Dispatchers.Default) {
-                val base = loadBaseBitmap(doc, lines)
+                val base = PlateImportHelper.loadBaseBitmap(doc, lines)
                 val out = InkEnhancementEngine.enhanceBitmap(base, doc.filterParams)
                 base to out
             }
@@ -715,30 +752,6 @@ class QuillIndexViewModel @JvmOverloads constructor(
         }
     }
 
-    private fun loadBaseBitmap(
-        doc: ManuscriptDocument,
-        lines: List<LineAnchor>,
-    ): Bitmap {
-        val path = doc.imagePath
-        if (!path.isNullOrBlank()) {
-            val file = File(path)
-            if (file.exists()) {
-                val decoded = BitmapFactory.decodeFile(file.absolutePath)
-                if (decoded != null) {
-                    val targetW = 360
-                    val targetH = ((decoded.height.toFloat() / decoded.width.coerceAtLeast(1)) * targetW)
-                        .toInt()
-                        .coerceIn(240, 520)
-                    return Bitmap.createScaledBitmap(decoded, targetW, targetH, true)
-                }
-            }
-        }
-        val w = 360
-        val h = 440
-        val pixels = InkEnhancementEngine.generateProceduralPlate(w, h, doc.recordType, lines)
-        return Bitmap.createBitmap(pixels, w, h, Bitmap.Config.ARGB_8888)
-    }
-
     private suspend fun updateWidgetSnapshot(
         doc: ManuscriptDocument,
         lines: List<LineAnchor>,
@@ -750,15 +763,16 @@ class QuillIndexViewModel @JvmOverloads constructor(
         runCatching { QuillIndexWidget().updateAll(getApplication()) }
     }
 
-    private fun calculateInSampleSize(width: Int, height: Int, reqWidth: Int, reqHeight: Int): Int {
-        var inSampleSize = 1
-        if (height > reqHeight || width > reqWidth) {
-            val halfH = height / 2
-            val halfW = width / 2
-            while ((halfH / inSampleSize) >= reqHeight && (halfW / inSampleSize) >= reqWidth) {
-                inSampleSize *= 2
-            }
-        }
-        return inSampleSize
+    companion object {
+        private const val KEY_DOC_ID = "qs_doc_id"
+        private const val KEY_DEST = "qs_dest"
+        private const val KEY_EDITOR_MODE = "qs_editor_mode"
+        private const val KEY_LINE_INDEX = "qs_line_idx"
+        private const val KEY_SHOW_GRID = "qs_show_grid"
+        private const val KEY_SEARCH_QUERY = "qs_search"
+        private const val KEY_FILTER_TYPE = "qs_filter"
+        private const val KEY_SHOW_EXPORT = "qs_show_export"
+        private const val KEY_SHOW_PAYWALL = "qs_show_paywall"
+        private const val KEY_SHOW_GLOSSARY = "qs_show_glossary"
     }
 }

@@ -2,7 +2,7 @@
 
 **Data di entrata in vigore:** 28 dicembre 2026  
 **Sviluppatore:** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**Contatto:** `maanindersinghsidhu@gmail.com` · `+447821354276`
+**Contatto:** `support@northfieldsoftware.co.uk` · `+447821354276`
 
 ## 1. Memorizzazione locale offline
 QuillIndex funziona offline per impostazione predefinita. Scansioni, impostazioni CLAHE, trascrizioni e indici dei cognomi sono memorizzati localmente nel database Room privato dell'app e nelle preferenze DataStore.
@@ -17,4 +17,4 @@ QuillIndex funziona offline per impostazione predefinita. Scansioni, impostazion
 - QuillIndex non contiene **alcuna pubblicità** e **nessun SDK di analisi comportamentale di terze parti**.
 
 ## 4. Eliminazione dei dati
-Puoi disconnetterti, cancellare i fogli di esempio o richiedere l'eliminazione completa dei record sincronizzati nel cloud contattando `maanindersinghsidhu@gmail.com`.
+Puoi disconnetterti, cancellare i fogli di esempio o richiedere l'eliminazione completa dei record sincronizzati nel cloud contattando `support@northfieldsoftware.co.uk`.

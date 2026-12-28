@@ -16,5 +16,5 @@ Northfield Software LTD ("we", "our", or "us") built QuillIndex as an offline-fi
 
 ## Contact Us
 If you have any questions, contact us at:
-- **Email:** maanindersinghsidhu@gmail.com
+- **Email:** support@northfieldsoftware.co.uk
 - **Address:** 89 Queens Head Road, Birmingham, UK

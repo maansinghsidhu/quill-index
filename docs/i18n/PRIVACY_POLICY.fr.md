@@ -2,7 +2,7 @@
 
 **Date d'entrée en vigueur :** 28 décembre 2026  
 **Développeur :** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, Royaume-Uni  
-**Contact :** `maanindersinghsidhu@gmail.com` · `+447821354276`
+**Contact :** `support@northfieldsoftware.co.uk` · `+447821354276`
 
 ## 1. Stockage local prioritaire hors-ligne
 QuillIndex fonctionne hors-ligne par défaut. Les scans, paramètres de filtres CLAHE, transcriptions, lignes de recensement et index patronymiques sont stockés localement sur votre appareil dans la base de données Room privée et les préférences DataStore.
@@ -17,4 +17,4 @@ QuillIndex fonctionne hors-ligne par défaut. Les scans, paramètres de filtres 
 - QuillIndex ne contient **aucune publicité** et **aucun kit de développement d'analyse comportementale tiers**.
 
 ## 4. Suppression des données
-Vous pouvez vous déconnecter, effacer les folios locaux ou demander la suppression complète des enregistrements synchronisés dans le cloud en contactant `maanindersinghsidhu@gmail.com`.
+Vous pouvez vous déconnecter, effacer les folios locaux ou demander la suppression complète des enregistrements synchronisés dans le cloud en contactant `support@northfieldsoftware.co.uk`.
